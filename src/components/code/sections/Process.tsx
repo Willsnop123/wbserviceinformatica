@@ -144,7 +144,7 @@ export default function Process({ comoH1 = false }: Props) {
                     flex-col md:flex-row md:items-center
                     ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
-                  {/* Planet â€" static on mobile, absolute on desktop */}
+                  {/* Planet — static on mobile, absolute on desktop */}
                   <div className="planet-wrap md:absolute md:left-1/2 md:-translate-x-1/2 z-10 opacity-0 mb-2 md:mb-0">
                     <Planet color={step.color} moonDur={step.moonDur} icon={step.icon} />
                   </div>
@@ -159,7 +159,7 @@ export default function Process({ comoH1 = false }: Props) {
                         <span className="text-xs tracking-[0.2em] font-mono" style={{ color: step.color }}>
                           {step.number}
                         </span>
-                        <span className="text-xs text-space-text-muted">â€"</span>
+                        <span className="text-xs text-space-text-muted">—</span>
                         <span className="text-xs tracking-widest text-space-text-muted uppercase">FASE</span>
                       </div>
                       <h3 className="text-xl font-bold text-space-text mb-2">{step.title}</h3>
@@ -167,7 +167,7 @@ export default function Process({ comoH1 = false }: Props) {
                     </div>
                   </div>
 
-                  {/* Spacer â€" desktop only */}
+                  {/* Spacer — desktop only */}
                   <div className="hidden md:block w-5/12" />
                 </div>
               ))}
