@@ -891,18 +891,35 @@ window.__wbInit = function(signal){
     mobOverlay.addEventListener('click', closeMobMenu);
   }
 
-  // ----- Smooth anchor links offset -----
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      if(id.length < 2) return;
-      const target = document.querySelector(id);
-      if(target){
-        e.preventDefault();
-        const y = target.getBoundingClientRect().top + window.scrollY - 60;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    });
+  // ----- Enlaces a una seccion de la misma pagina -----
+  // Se toman tanto "#seccion" como "/#seccion": el nav usa la segunda forma
+  // para que el enlace tambien funcione desde las paginas internas, donde
+  // tiene que navegar al inicio primero.
+  //
+  // El salto va con behavior:'instant' a proposito. El scroll suave, sea el
+  // del CSS o el de scrollTo, se cancela a mitad de camino cuando el recorrido
+  // atraviesa las secciones cinematicas, que leen y corrigen la posicion en
+  // cada cuadro. El resultado era que el nav no llevaba a ningun lado.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if(!a) return;
+
+    const href = a.getAttribute('href');
+    if(!href) return;
+
+    let id = null;
+    if(href.startsWith('#')) id = href;
+    else if(href.startsWith('/#') && location.pathname === '/') id = href.slice(1);
+    if(!id || id.length < 2) return;
+
+    let target;
+    try { target = document.querySelector(id); } catch(err) { return; }
+    if(!target) return;
+
+    e.preventDefault();
+    const y = target.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    history.replaceState(null, '', id);
   });
 
   // ----- Carrusel de reseñas -----
