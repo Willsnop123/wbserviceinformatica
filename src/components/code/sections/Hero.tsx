@@ -62,8 +62,8 @@ export default function Hero() {
     gsap.to(scrollIndicatorRef.current, { opacity: 1, duration: 0.7, delay: 2.3, ease: 'power2.out' });
   }, []);
 
-  const titleLine1 = 'CREAMOS MUNDOS';
-  const titleLine2 = 'DIGITALES';
+  const titleLine1 = 'CREAMOS';
+  const titleLine2 = 'PÁGINAS WEB';
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-between px-6 overflow-hidden py-0">
@@ -89,7 +89,7 @@ export default function Hero() {
         {/* Tagline */}
         <div ref={taglineRef} className="opacity-0 mb-6">
           <span className="text-xs md:text-sm tracking-[0.3em] text-space-text-secondary uppercase">
-            Agencia de Diseño y Desarrollo Web
+            Agencia de diseño y desarrollo web en Gualeguay, Entre Ríos
           </span>
         </div>
 
@@ -131,17 +131,24 @@ export default function Hero() {
               </span>
             ))}
           </div>
-          {/* Linea 2. Es una sola palabra y no puede partirse, asi que en
-              pantallas chicas renuncia al 22 % extra de tamaño: con el
-              aumento puesto no entraba en un telefono angosto. */}
-          <div className="block whitespace-nowrap text-[1em] sm:text-[1.22em]">
-            {titleLine2.split('').map((letter, i) => (
-              <span
-                key={`b-${i}`}
-                className="letter inline-block"
-                style={{ transformStyle: 'preserve-3d' }}
-              >
-                {letter}
+          {/* Linea 2. Mismo reparto por palabras que la linea 1: el salto
+              queda permitido entre palabras y prohibido adentro de cada una.
+              Hizo falta al pasar de "DIGITALES", que era una sola palabra, a
+              "PAGINAS WEB", que son dos y no entran de corrido en un telefono
+              angosto. En pantallas chicas ademas renuncia al 22 % extra de
+              tamaño, por la misma razon de siempre. */}
+          <div className="flex flex-wrap justify-center gap-x-[0.3em] text-[1em] sm:text-[1.22em]">
+            {titleLine2.split(' ').map((palabra, p) => (
+              <span key={`q-${p}`} className="inline-block whitespace-nowrap">
+                {palabra.split('').map((letter, i) => (
+                  <span
+                    key={`b-${p}-${i}`}
+                    className="letter inline-block"
+                    style={{ transformStyle: 'preserve-3d' }}
+                  >
+                    {letter}
+                  </span>
+                ))}
               </span>
             ))}
           </div>
