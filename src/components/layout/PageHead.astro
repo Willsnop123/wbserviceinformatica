@@ -1,12 +1,11 @@
 ---
 interface Props {
-  kicker: string;
   titulo: string;
   acento?: string;
   texto: string;
   crumb: string;
 }
-const { kicker, titulo, acento, texto, crumb } = Astro.props;
+const { titulo, acento, texto, crumb } = Astro.props;
 ---
 
 <nav class="crumbs" aria-label="Migas de pan">
@@ -14,7 +13,6 @@ const { kicker, titulo, acento, texto, crumb } = Astro.props;
 </nav>
 
 <header class="page-head">
-  <div class="kicker"><span class="bar"></span> {kicker}</div>
   <h1>{titulo}{acento && <><br /><span class="accent">{acento}</span></>}</h1>
   <p>{texto}</p>
 </header>
