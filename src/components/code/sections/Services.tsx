@@ -13,12 +13,12 @@ const services = [
     icon: Rocket,
     title: 'Landing Pages',
     description:
-      'Páginas diseñadas para convertir visitantes en clientes. Rápidas, atractivas y enfocadas en resultados.',
+      'Una sola página, hecha para que el que entra termine escribiendo o llamando. Es la forma más rápida y barata de estar en internet.',
     features: [
-      'Diseño responsive',
-      'Optimización SEO',
-      'Call-to-action efectivos',
-      'Carga ultrarápida',
+      'Se ve bien en el celular, que es por donde te van a mirar',
+      'Preparada para que Google la encuentre',
+      'En cinco segundos se entiende a qué te dedicás',
+      'Carga antes de que se cansen de esperar',
     ],
     orbitRadius: '120px',
     orbitDuration: '35s',
@@ -27,12 +27,12 @@ const services = [
     icon: Globe,
     title: 'Sitios Web',
     description:
-      'Presencia web completa para tu marca. Desde sitios corporativos hasta plataformas interactivas.',
+      'Varias páginas para mostrar todo: qué hacés, cómo trabajás, dónde estás, cuánto sale. El cliente llega sabiendo y escribe decidido.',
     features: [
-      'Diseño personalizado',
-      'CMS integrado',
-      'Multidispositivo',
-      'Escalable',
+      'Cambiás textos, precios y fotos vos mismo',
+      'Contesta sola las preguntas de siempre',
+      'Se adapta a celular, tablet y computadora',
+      'Se le suman páginas sin rehacer nada',
     ],
     orbitRadius: '150px',
     orbitDuration: '45s',
@@ -41,12 +41,12 @@ const services = [
     icon: ShoppingCart,
     title: 'E-commerce',
     description:
-      'Tiendas online que venden. Integración de pagos, catálogos y gestión de inventario.',
+      'Una tienda abierta las veinticuatro horas, que toma pedidos cuando vos no estás. Dejás de venderle solo al que pasa por la puerta.',
     features: [
-      'Pasarela de pagos',
-      'Carrito de compras',
-      'Gestión de productos',
-      'Seguridad SSL',
+      'Se cobra online, sin que tengas que estar',
+      'El cliente arma su pedido solo',
+      'Sabés en todo momento qué stock queda',
+      'Los datos del comprador viajan protegidos',
     ],
     orbitRadius: '100px',
     orbitDuration: '30s',
@@ -111,7 +111,7 @@ export default function Services({ comoH1 = false }: Props) {
               isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            Soluciones digitales que impulsan tu presencia online
+            Tres formas de estar en internet. La diferencia no es el tamaño: es qué necesita resolver tu negocio.
           </p>
         </div>
 

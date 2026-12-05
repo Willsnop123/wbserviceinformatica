@@ -10,46 +10,45 @@ gsap.registerPlugin(ScrollTrigger);
 
 const plans = [
   {
-    name: 'Orbita Baja',
+    name: 'Para empezar',
     subtitle: 'Landing Page',
     price: 'Desde $350.000 ARS',
     features: [
-      'Diseño de una página',
-      'Hasta 5 secciones',
-      'Responsive design',
-      'Formulario de contacto',
-      'Optimización básica SEO',
+      'Una página, hasta cinco secciones',
+      'Se ve bien en celular y computadora',
+      'Formulario para que te escriban',
+      'Preparada para que Google la encuentre',
     ],
     highlighted: false,
     cta: 'CONSULTAR',
   },
   {
-    name: 'Orbita Media',
+    name: 'Para mostrar todo',
     subtitle: 'Sitio Web',
     price: 'Desde $550.000 ARS',
     features: [
-      'Hasta 5 páginas',
-      'CMS integrado',
-      'Blog / Noticias',
-      'Galerías y multimedia',
-      'SEO avanzado',
-      'Analytics integrado',
+      'Hasta cinco páginas',
+      'Cambiás textos, precios y fotos vos mismo',
+      'Sección de novedades, si la querés usar',
+      'Galerías de fotos de tus trabajos',
+      'Trabajo de posicionamiento en buscadores',
+      'Informe de cuánta gente entra y qué mira',
     ],
     highlighted: true,
     cta: 'CONSULTAR',
-    badge: 'RECOMENDADO',
+    badge: 'EL MÁS PEDIDO',
   },
   {
-    name: 'Orbita Alta',
+    name: 'Para vender online',
     subtitle: 'E-commerce',
     price: 'Desde $900.000 ARS',
     features: [
-      'Todo lo del plan Sitio Web',
-      'Catálogo de productos',
-      'Carrito de compras',
-      'Pasarela de pagos',
-      'Gestión de inventario',
-      'Panel de administración',
+      'Todo lo del plan anterior',
+      'Catálogo con tus productos',
+      'El cliente arma su pedido solo',
+      'Cobro online, sin que tengas que estar',
+      'Control de qué stock te queda',
+      'Panel para manejar todo sin llamar a nadie',
     ],
     highlighted: false,
     cta: 'CONSULTAR',
@@ -114,7 +113,7 @@ export default function Plans({ comoH1 = false }: Props) {
               isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            Elige tu nivel de presencia en el universo digital
+            No se trata de cuál es más grande, sino de qué tiene que resolver tu negocio. Los precios arrancan en estos valores y se ajustan a lo que pidas.
           </p>
         </div>
 
