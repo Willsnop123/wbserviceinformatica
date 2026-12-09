@@ -1,0 +1,60 @@
+---
+import Acordeon from '../layout/Acordeon.astro';
+
+const servicios = [
+  {
+    titulo: 'Mantenimiento y optimización',
+    texto:
+      'Limpieza interna a fondo, cambio de pasta térmica y revisión de toda la ventilación. La máquina baja de temperatura, deja de tironear y vuelve a arrancar rápido.',
+  },
+  {
+    titulo: 'Reparación de PC y notebooks',
+    texto:
+      'Primero encontramos la falla real, después te pasamos el presupuesto. Cambio de componentes, y en notebooks también pantalla, teclado y bisagras.',
+  },
+  {
+    titulo: 'Formateo e instalación de software',
+    texto:
+      'Windows limpio y actualizado, drivers al día y los programas que usás. Si tenés archivos que no querés perder, los respaldamos antes de tocar nada.',
+  },
+  {
+    titulo: 'Cambio de pasta térmica',
+    texto:
+      'Trabajamos con pastas térmicas premium, no con la genérica que viene de fábrica. En los equipos que lo justifican aplicamos metal líquido, que baja varios grados más.',
+  },
+  {
+    titulo: 'Actualización de drivers',
+    texto:
+      'Placa de video, chipset y periféricos en la versión que corresponde. Muchos cuelgues y pantallas negras salen de acá y no de un problema de hardware.',
+  },
+  {
+    titulo: 'Armado de PC a medida',
+    texto:
+      'Nos contás para qué la vas a usar y cuánto querés gastar, y armamos la configuración que mejor rinde con ese presupuesto. Sin venderte de más.',
+  },
+  {
+    titulo: 'Mantenimiento de placas de video de gama alta',
+    texto:
+      'Desarmado completo, limpieza del disipador y cambio de pasta y almohadillas térmicas. En una placa de gama alta esto es la diferencia entre rendir al máximo o recalentar y perder cuadros.',
+  },
+];
+---
+
+<section class="cine pc" id="pc" data-screen-label="01 PC">
+  <span class="label">[ 01 — PC & NOTEBOOKS ]</span>
+  <div class="pc-grid-bg" data-pc-grid></div>
+  <div class="pc-particles" data-pc-particles></div>
+  <div class="stage">
+    <div class="services">
+      <h2>Reparación,<br /><span class="accent">a otra escala.</span></h2>
+      <Acordeon id="pc" items={servicios} />
+    </div>
+    <div class="images">
+      <div class="equip-row three">
+        <div class="equip" data-eq="laptop"><div class="equip-inner"><img src="/assets/notebook-cut.webp" alt="Notebook" loading="lazy" decoding="async" /><span class="tag">Notebook</span></div></div>
+        <div class="equip" data-eq="office"><div class="equip-inner"><img src="/assets/pc-office-cut.webp" alt="PC Oficina" loading="lazy" decoding="async" /><span class="tag">PC Oficina</span></div></div>
+        <div class="equip" data-eq="gamer"><div class="equip-inner"><img src="/assets/pc-gamer-cut.webp" alt="PC Gamer" loading="lazy" decoding="async" /><span class="tag">PC Gamer</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>

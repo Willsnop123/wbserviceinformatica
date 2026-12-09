@@ -1,0 +1,122 @@
+/*
+  La marca WB, compartida por las dos alas.
+
+  Construccion identica en los dos mundos: "WB" en Sora 800, un detalle grafico,
+  y el nombre del ala en Sora 300. Lo unico que cambia es el detalle, y es a
+  proposito: es la pieza que distingue un ala de la otra.
+
+    WB Service -> punto LED que respira   (equipo encendido)
+    WB Code    -> cursor que parpadea     (terminal)
+
+  Toda la geometria esta en em, no en px: el tamano de la marca se gobierna con
+  una sola perilla, el font-size del contenedor, y el detalle acompana solo. Las
+  proporciones son las del diseno original a 19px (punto 6px, barra 3x19px), que
+  quedan clavadas en estos factores.
+
+  El detalle nunca ocupa lugar en el flujo: el punto va absoluto sobre "WB" y la
+  barra tiene ancho y alto reservados. Las animaciones tocan solo opacity y
+  box-shadow, asi que no hay reflow ni repintado de layout.
+*/
+
+@import '@fontsource/sora/latin-300.css';
+@import '@fontsource/sora/latin-800.css';
+
+.marca {
+  --marca-punto: 0.32em;        /*  6px a 19px */
+  --marca-cursor-ancho: 0.16em; /*  3px a 19px */
+  --marca-cursor-alto: 1em;     /* 19px a 19px */
+  --marca-aire: 0.37em;         /*  7px a 19px */
+
+  display: inline-flex;
+  align-items: center;
+  font-family: "Sora", var(--font-body, system-ui), sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marca-wb {
+  position: relative;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.marca-ala {
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- WB Service: el LED ---------- */
+
+/* El punto vive arriba a la derecha de "WB", fuera del flujo. El margen del
+   nombre deja el aire que el punto necesita sin que nadie se corra. */
+.marca-service .marca-wb { margin-right: calc(var(--marca-punto) + var(--marca-aire)); }
+
+.marca-led {
+  position: absolute;
+  top: -0.05em;
+  right: calc(var(--marca-punto) * -1 - 0.21em);
+  width: var(--marca-punto);
+  height: var(--marca-punto);
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow:
+    0 0 0.32em 0.05em rgba(59, 130, 246, 0.85),
+    0 0 0.74em 0.16em rgba(59, 130, 246, 0.33);
+  animation: marca-led-respira 2.4s ease-in-out infinite;
+}
+
+@keyframes marca-led-respira {
+  0%, 100% {
+    opacity: 1;
+    box-shadow:
+      0 0 0.32em 0.05em rgba(59, 130, 246, 0.85),
+      0 0 0.74em 0.16em rgba(59, 130, 246, 0.33);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow:
+      0 0 0.1em 0 rgba(59, 130, 246, 0.3),
+      0 0 0.26em 0.05em rgba(59, 130, 246, 0.1);
+  }
+}
+
+/* ---------- WB Code: el cursor ---------- */
+
+.marca-cursor {
+  display: inline-block;
+  width: var(--marca-cursor-ancho);
+  height: var(--marca-cursor-alto);
+  margin: 0 var(--marca-aire);
+  background: #8b5cf6;
+  /* steps(1, end): salta de visible a oculto sin pasar por el medio. Un cursor
+     de terminal no se desvanece. */
+  animation: marca-cursor-parpadeo 1.1s steps(1, end) infinite;
+}
+
+@keyframes marca-cursor-parpadeo {
+  0%,   54.99% { opacity: 1; }
+  55%,  100%   { opacity: 0; }
+}
+
+/* ---------- Etiqueta del portal ---------- */
+
+/* La etiqueta del portal viene en versalitas con mucho tracking; la marca no
+   hereda nada de eso, porque es un logo y no un rotulo. El tamano sale del
+   font-size y el detalle lo sigue solo. */
+.marca-chica {
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Reducir movimiento ---------- */
+
+/* Sin animacion, y el detalle queda visible y quieto: sigue siendo parte del
+   logo, no un adorno que se pueda apagar. */
+@media (prefers-reduced-motion: reduce) {
+  .marca-led,
+  .marca-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,44 @@
+---
+import WbServiceLayout from '../layouts/WbServiceLayout.astro';
+import PageHead from '../components/layout/PageHead.astro';
+import { grafo, migas, servicio } from '../lib/schema';
+import Pc from '../components/sections/Pc.astro';
+import Resenas from '../components/sections/Resenas.astro';
+import CtaContacto from '../components/sections/CtaContacto.astro';
+
+const title = 'Reparación de PC y Notebooks en Gualeguay | WB Service';
+const description = 'Reparación de PC de escritorio y notebooks en Gualeguay, Entre Ríos. Limpieza profunda, pasta térmica y cambio de componentes. Diagnóstico sin cargo.';
+const keywords = 'reparación PC Gualeguay, reparación notebook Gualeguay, limpieza de PC Gualeguay, pasta térmica notebook, service de computadoras Entre Ríos, técnico PC Gualeguay';
+
+const schema = grafo(
+  migas([{ nombre: 'Inicio', url: '/' }, { nombre: 'PC y Notebooks', url: '/pc-y-notebooks/' }]),
+  servicio(
+    'Reparación de PC y Notebooks',
+    'Limpieza profunda, cambio de pasta térmica, reemplazo de componentes y diagnóstico completo de computadoras de escritorio y notebooks.',
+    '/pc-y-notebooks/'
+  )
+);
+---
+
+<WbServiceLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="https://wbserviceinformatica.com.ar/pc-y-notebooks/"
+  jsonLd={schema}
+  active="pc"
+>
+  <PageHead
+    titulo="Tu computadora,"
+    acento="andando como debe."
+    texto="Limpieza profunda, cambio de pasta térmica, reemplazo de componentes y diagnóstico completo. Para equipos de escritorio y portátiles de cualquier marca."
+    crumb="PC y Notebooks"
+  />
+  <Pc />
+  <Resenas />
+  <CtaContacto
+    titulo="¿Tu PC anda lenta o se apaga sola?"
+    texto="Contame el modelo y qué le pasa. Te digo qué puede ser y cuánto sale antes de que traigas el equipo."
+    mensaje="Hola! Tengo un problema con mi PC/notebook y quiero consultar"
+  />
+</WbServiceLayout>
