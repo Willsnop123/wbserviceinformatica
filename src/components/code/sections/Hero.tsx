@@ -12,7 +12,7 @@ export default function Hero() {
   const ctaRef            = useRef<HTMLAnchorElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const [subtitleText, setSubtitleText] = useState('');
-  const subtitleFull = 'Tu negocio orbitando en el universo digital';
+  const subtitleFull = 'Tu negocio, abierto las veinticuatro horas';
 
   // Title letters burst in
   useEffect(() => {
