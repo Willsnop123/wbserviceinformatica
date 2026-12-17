@@ -580,22 +580,27 @@ a { text-decoration: none; color: inherit; }
 .cine-drift .services p strong { color: #fff; font-weight: 600; }
 
 /* ---------- Los dos precios ----------
-   Sin recuadros: una linea fina arriba de cada columna y otra que las
-   separa. El TMR se destaca con el filete azul y el precio en color. */
-.cine-drift .drift-precios {
+   Sin recuadros: una linea fina arriba de cada columna. El TMR se destaca
+   con el filete azul y el precio en color.
+
+   Van sin prefijo de seccion a proposito: los usa la seccion de drift y
+   tambien el bloque del kit en la portada, y el precio tiene que verse
+   igual en los dos lados. Antes iban blindados con .cine-drift .services
+   para ganarle a `.services li`; ya no hace falta porque son div, no li. */
+.drift-precios {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: clamp(20px, 3vw, 44px);
   margin: 30px 0 22px;
 }
-.cine-drift .drift-precio {
+.drift-precio {
   display: flex; flex-direction: column; gap: 6px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   opacity: 0; transform: translateY(14px);
   transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1);
 }
-.cine-drift .drift-precio.is-in { opacity: 1; transform: none; }
-.cine-drift .drift-precio.es-top { border-top-color: var(--blue); }
+.drift-precio.is-in { opacity: 1; transform: none; }
+.drift-precio.es-top { border-top-color: var(--blue); }
 .drift-precio-nombre {
   font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
   font-weight: 700; color: var(--muted);
@@ -1241,56 +1246,19 @@ a { text-decoration: none; color: inherit; }
   -webkit-text-fill-color: transparent;
 }
 
-/* ===== Botones sociales minimalistas ===== */
+/* ===== Botones sociales =====
+   El diseño de los botones esta mas abajo, en el bloque "REDES". Aca
+   antes habia una version anterior: cajitas de 52px con relleno de color
+   y un box-shadow del color de cada marca al pasar el cursor.
+
+   De todo eso solo sobrevivian los box-shadow, porque `.social-btn.ig:hover`
+   le gana en especificidad al `box-shadow: none` con que el rediseño los
+   apagaba. Como los iconos ya no tienen caja, ese resplandor se dibujaba
+   alrededor del recuadro invisible del boton: un cuadrado de luz flotando
+   por fuera del dibujo. Por eso el bloque entero se fue de aca. */
 .socials {
   display: inline-flex;
   gap: 12px;
-}
-.social-btn {
-  position: relative;
-  width: 52px; height: 52px;
-  border-radius: 14px;
-  display: grid; place-items: center;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--line);
-  color: #d1d5db;
-  text-decoration: none;
-  transition: transform .3s ease, background .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease;
-  overflow: hidden;
-}
-.social-btn svg {
-  width: 22px; height: 22px;
-  position: relative; z-index: 1;
-  transition: transform .3s ease;
-}
-.social-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .35s ease;
-}
-.social-btn.ig::before { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-.social-btn.fb::before { background: #1877f2; }
-.social-btn.wa::before { background: #25D366; }
-
-.social-btn:hover {
-  transform: translateY(-3px);
-  color: #fff;
-  border-color: transparent;
-}
-.social-btn:hover::before { opacity: 1; }
-.social-btn:hover svg { transform: scale(1.08); }
-.social-btn.ig:hover { box-shadow: 0 10px 26px rgba(220,39,67,0.45); }
-.social-btn.fb:hover { box-shadow: 0 10px 26px rgba(24,119,242,0.45); }
-.social-btn.wa:hover { box-shadow: 0 10px 26px rgba(37,211,102,0.45); }
-
-@media (max-width: 680px) {
-  .redes { padding: 80px 20px 70px; }
-  .redes h2 { margin-bottom: 40px; }
-  .socials { gap: 10px; }
-  .social-btn { width: 48px; height: 48px; border-radius: 12px; }
-  .social-btn svg { width: 20px; height: 20px; }
 }
 
 footer.site-footer {
@@ -2535,11 +2503,11 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
   }
   .cine-drift .escena { grid-auto-flow: row; align-content: center; }
   .cine-drift .d-aro { display: none; }
-  .cine-drift .drift-precios { grid-template-columns: 1fr; gap: 20px; }
+  .drift-precios { grid-template-columns: 1fr; gap: 20px; }
   /* Los precios NO pueden depender de que se dispare la aparicion: si el
      visitante pasa rapido por la seccion, el observador puede no llegar a
      avisar y el precio se queda invisible. En celular se muestran siempre. */
-  .cine-drift .drift-precio { opacity: 1 !important; transform: none !important; }
+  .drift-precio { opacity: 1 !important; transform: none !important; }
   .cine-ps .equip-inner img,
   .cine-xbox .equip-inner img { transform: none !important; }
   /* Eliminar escala decorativa en mobile */
@@ -2734,80 +2702,64 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 }
 
 /* ===== Tarjeta de reseña (Google review style) ===== */
+/* Tarjeta de resena, estilo Google: sobria.
+   Antes tenia degradado de fondo, resplandor de color segun el autor,
+   borde degradado con mascara y un salto al pasar el mouse. Todo eso es
+   lo que la hacia verse grande y "de plantilla". Google no pone nada de
+   eso: avatar, nombre, estrellas y el texto, sobre el fondo de la pagina.
+   Queda una linea fina a la izquierda y listo. */
 .review-card {
   position: relative;
   flex-shrink: 0;
-  width: 360px;
-  margin-right: 18px;
-  padding: 22px 22px 24px;
+  width: 290px;
+  margin-right: 14px;
+  padding: 2px 18px 2px 16px;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle 220px at 0% 0%, color-mix(in srgb, var(--av-color, #2563eb) 14%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-  overflow: hidden;
-}
-.review-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--av-color, #2563eb) 30%, transparent), transparent 50%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0.6;
-}
-.review-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--av-color, #2563eb) 35%, var(--line));
-  box-shadow: 0 14px 40px rgba(0,0,0,0.45), 0 0 0 1px color-mix(in srgb, var(--av-color, #2563eb) 18%, transparent);
+  border-left: 1px solid var(--line);
 }
 
 .rc-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 9px;
 }
+/* El avatar va plano y gris, como el de Google cuando la persona no tiene
+   foto. Antes cada uno tenia su degradado de color y eso solo, repetido
+   nueve veces, ya hacia ruido. */
 .rc-avatar {
   flex-shrink: 0;
-  width: 42px; height: 42px;
+  width: 32px; height: 32px;
   border-radius: 50%;
-  background: var(--av, linear-gradient(135deg,#2563eb,#7c3aed));
+  background: rgba(255,255,255,0.08);
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-  color: #fff;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.12);
-}
-.rc-author { flex: 1; min-width: 0; }
-.rc-name {
   font-weight: 600;
-  font-size: 14.5px;
-  color: #f3f4f6;
+  font-size: 12px;
+  color: var(--light);
+  letter-spacing: 0.02em;
+}
+.rc-author { display: block; flex: 1; min-width: 0; }
+.rc-name {
+  display: block;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #e5e7eb;
   letter-spacing: -0.01em;
-  line-height: 1.2;
-  margin-bottom: 3px;
+  line-height: 1.25;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .rc-meta {
-  font-size: 11.5px;
+  display: block;
+  font-size: 11px;
   color: var(--muted);
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .rc-g {
   flex-shrink: 0;
   font-weight: 900;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1;
   background: linear-gradient(135deg, #4285F4 0%, #34A853 40%, #FBBC05 70%, #EA4335 100%);
   -webkit-background-clip: text; background-clip: text;
@@ -2815,21 +2767,31 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 }
 .rc-stars {
   display: inline-flex;
-  gap: 2px;
-  margin-bottom: 10px;
+  gap: 1px;
+  margin-bottom: 7px;
 }
+/* Amarillo de Google y sin resplandor: el brillo era de lo que mas
+   agrandaba visualmente la tarjeta. */
 .rc-stars svg {
-  width: 15px; height: 15px;
-  fill: #fbbf24;
-  filter: drop-shadow(0 0 5px rgba(251,191,36,0.4));
+  width: 13px; height: 13px;
+  fill: #fbbc04;
 }
+/* Las tarjetas de una fila se igualan a la mas alta, asi que una resena
+   larga estira a todas: con la del dron FPV la fila pasaba de 187 a 288px
+   de alto. Se recorta a siete renglones con puntos suspensivos, igual que
+   hace Google cuando pone el "Mas". El gancho de cada resena esta siempre
+   en las primeras lineas. */
 .rc-text {
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   font-weight: 400;
-  color: #d1d5db;
-  letter-spacing: -0.005em;
-  margin: 0;
+  color: var(--light);
+  letter-spacing: -0.003em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  overflow: hidden;
 }
 
 /* Accent color por tarjeta — extraído del avatar */
@@ -3794,7 +3756,9 @@ body.menu-open .nav { transform: translateY(0) !important; }
 .redes { padding: clamp(110px, 13vw, 180px) 32px clamp(100px, 12vw, 160px); }
 .redes h2 { margin-bottom: clamp(48px, 6vw, 84px); }
 
-.socials { gap: clamp(34px, 6vw, 76px); }
+/* Cinco redes: el hueco se achica en pantallas angostas y pueden pasar
+   a dos renglones antes que desbordar. */
+.socials { gap: clamp(18px, 5vw, 64px); flex-wrap: wrap; justify-content: center; }
 
 .social-btn {
   width: auto;
@@ -3830,10 +3794,107 @@ body.menu-open .nav { transform: translateY(0) !important; }
 .social-btn.ig:hover, .social-btn.ig:focus-visible { color: #e1306c; }
 .social-btn.fb:hover, .social-btn.fb:focus-visible { color: #1877f2; }
 .social-btn.wa:hover, .social-btn.wa:focus-visible { color: #25d366; }
+/* TikTok es negro y no se veria sobre fondo oscuro: va con su rosa. */
+.social-btn.tt:hover, .social-btn.tt:focus-visible { color: #fe2c55; }
+.social-btn.yt:hover, .social-btn.yt:focus-visible { color: #ff0000; }
 
 .social-btn:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 6px; }
+
+/* En celular los cinco tienen que entrar en un renglon. Con los tamaños
+   de escritorio se partian 4 + 1, con un icono solo abajo.
+   Cuenta a 360px: 5 botones de 48 + 4 huecos de 14 = 296. Entra. */
+@media (max-width: 700px) {
+  .redes { padding: 84px 20px 76px; }
+  .socials { gap: 14px; }
+  .social-btn { min-width: 48px; min-height: 48px; padding: 6px; }
+  .social-btn svg { width: 36px; height: 36px; }
+}
+
+/* Pantallas muy angostas (iPhone SE y companhia, 320px): quedan 280px
+   utiles descontando el padding. 5x48 + 4x8 = 272. Entra justo. */
+@media (max-width: 374px) {
+  .socials { gap: 8px; }
+  .social-btn svg { width: 32px; height: 32px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .social-btn { transition: color .35s ease; }
   .social-btn:hover, .social-btn:focus-visible { transform: none; }
+}
+
+/* ============================================================
+   KIT DE ANALOGICOS — adelanto en la portada
+   ============================================================
+   Mismo lenguaje que la seccion de /joysticks/: lineas finas, sin
+   recuadros, y los precios con los estilos compartidos .drift-precio.
+   No repite la explicacion entera; dice que es, cuanto sale y lleva
+   a la pagina donde esta el detalle.
+   ============================================================ */
+.kit-home {
+  position: relative;
+  padding: clamp(70px, 9vw, 120px) 0;
+  background: var(--bg-2);
+  overflow-x: clip;
+}
+.kit-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 5vw, 72px); align-items: center;
+}
+.kit-texto { max-width: 560px; }
+.kit-home h2 {
+  font-weight: 800; line-height: 0.95; letter-spacing: -0.045em;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  margin-bottom: 16px;
+}
+.kit-home h2 .red {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.kit-home p {
+  color: var(--light); font-size: 0.95rem; line-height: 1.6;
+  margin-bottom: 4px; max-width: 48ch;
+}
+.kit-home .drift-precios { margin: 26px 0 16px; }
+/* En la portada el precio va solo con su nombre: la explicacion de cada
+   modulo esta en /joysticks/ y aca sobraria. */
+.kit-home .drift-precio { opacity: 1; transform: none; }
+.kit-home p.drift-letra {
+  font-size: 0.8rem; color: var(--muted); margin-bottom: 22px; max-width: 46ch;
+}
+.kit-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.9rem; font-weight: 600; color: #93c5fd;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(147,197,253,0.35);
+  padding-bottom: 3px;
+  transition: color .25s ease, border-color .25s ease, gap .25s ease;
+}
+.kit-link:hover { color: #fff; border-color: #fff; gap: 12px; }
+.kit-link svg { width: 16px; height: 16px; }
+
+.kit-figura {
+  position: relative;
+  display: grid; place-items: center;
+  min-height: 260px;
+}
+.kit-figura img {
+  position: relative;
+  width: min(62%, 260px); height: auto; display: block;
+  filter: drop-shadow(0 24px 30px rgba(0,0,0,0.7)) contrast(1.12) saturate(1.15);
+}
+.kit-halo {
+  position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.30) 0%, rgba(59,130,246,0.10) 42%, transparent 68%);
+  filter: blur(8px); pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .kit-inner { grid-template-columns: 1fr; gap: 28px; }
+  /* La imagen va primero: entra por los ojos antes que el texto. */
+  .kit-figura { order: -1; min-height: 190px; }
+  .kit-figura img { width: min(44%, 170px); }
+  .kit-texto { max-width: none; }
 }

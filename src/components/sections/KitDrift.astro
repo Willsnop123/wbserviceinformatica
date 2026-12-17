@@ -1,0 +1,48 @@
+---
+/**
+ * Bloque del kit de analogicos para la portada.
+ *
+ * Es un adelanto, no una copia de la seccion de /joysticks/: dice que es,
+ * cuanto sale y manda a la pagina donde esta la explicacion entera.
+ * Los precios salen del mismo archivo que la seccion grande, asi que
+ * cambiando un numero cambian los dos lados.
+ */
+import { KITS, INCLUYE, comoTexto } from '../../data/precios';
+import { versionado } from '../../lib/version';
+---
+
+<section class="kit-home" id="kit" data-screen-label="Kit analógicos">
+  <div class="kit-inner">
+
+    <div class="kit-texto" data-fade>
+      <span class="drift-kicker">Cambio de analógicos</span>
+      <h2>El analógico<br/>que <span class="red">no se gasta.</span></h2>
+      <p>
+        El común se gasta por roce: es cuestión de tiempo. Los módulos Hall y TMR
+        leen por imán, sin piezas que se toquen.
+      </p>
+
+      <div class="drift-precios">
+        {KITS.map(k => (
+          <div class:list={['drift-precio', k.destacado && 'es-top']}>
+            <span class="drift-precio-nombre">{k.nombre}</span>
+            <span class="drift-precio-valor">{comoTexto(k.valor)}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="drift-letra">{INCLUYE}</p>
+
+      <a class="kit-link" href="/joysticks/">
+        Ver cómo funciona
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="kit-figura" data-fade>
+      <span class="kit-halo"></span>
+      <img src={versionado('/assets/modulo-tmr.webp')} alt="Módulo analógico K-Silver TMR" loading="lazy" decoding="async" width="612" height="720" />
+    </div>
+
+  </div>
+</section>
