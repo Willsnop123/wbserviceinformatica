@@ -43,11 +43,15 @@
 
   html {
     scroll-behavior: smooth;
+    /* Ver la nota en wb-service.css: el recorte solo en body deja que los
+       position:fixed se estiren y la pagina se corra de costado en celular. */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-space-bg text-space-text font-body;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

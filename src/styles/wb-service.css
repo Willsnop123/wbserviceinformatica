@@ -41,7 +41,20 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { overflow-x: hidden; }
+
+/* El recorte horizontal va tambien en html, no solo en body.
+   Con el recorte unicamente en body, cualquier cosa que se pase unos pocos
+   pixeles agranda el lienzo de referencia (innerWidth); los position:fixed
+   -la barra, el boton de WhatsApp, el menu movil- se estiran a ese lienzo
+   nuevo, y al ser mas anchos desbordan todavia mas. Esa bola de nieve es la
+   que termina corriendo la pagina de costado al hacer scroll en el celular.
+   Va 'clip' y no 'hidden': hidden convierte al elemento en contenedor de
+   scroll y eso rompe los position:sticky de las secciones cine. clip recorta
+   sin crear contenedor. En html no se agrega hidden como respaldo justamente
+   por eso: un navegador viejo sin clip se queda como estaba, que es mejor
+   que quedarse sin sticky. */
+html { overflow-x: clip; }
+body { overflow-x: hidden; overflow-x: clip; }
 
 a { text-decoration: none; color: inherit; }
 
@@ -1274,6 +1287,11 @@ footer.site-footer {
   position: relative;
   height: 320vh;
   background: var(--bg);
+  /* Los resplandores decorativos (.ps-aurora, .xbox-pulse) miden 60vw y GSAP
+     los escala y desplaza, asi que en pantallas angostas se escapan por el
+     costado. Se recortan en la seccion. clip y no hidden: adentro hay un
+     position:sticky que hidden romperia. */
+  overflow-x: clip;
 }
 .cine-ps { background: var(--bg-2); }
 .cine-xbox { background: #06120c; }
@@ -1509,18 +1527,22 @@ footer.site-footer {
   object-fit: contain; display: block;
   user-select: none; -webkit-user-drag: none; pointer-events: none;
 }
+/* El rotulo es absolute con left:50%, asi que lo centra el translateX(-50%)
+   de .equip-inner .tag. Como esta regla es mas especifica, su transform pisa
+   ese centrado por completo: hay que repetir el -50% aca adentro o los
+   rotulos quedan corridos media palabra a la derecha (y el de la consola
+   derecha se iba 5px afuera de la pantalla en celular). */
 .cine-ps .equip .tag,
 .cine-xbox .equip .tag {
-  margin-top: 12px;
   font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--muted); font-weight: 600;
-  opacity: 0; transform: translateY(8px);
+  opacity: 0; transform: translate(-50%, 8px);
   transition: opacity .4s ease .15s, transform .4s ease .15s;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 .cine-ps .equip.tag-in .tag,
 .cine-xbox .equip.tag-in .tag {
-  opacity: 1; transform: translateY(0);
+  opacity: 1; transform: translate(-50%, 0);
 }
 
 /* ============================================================
