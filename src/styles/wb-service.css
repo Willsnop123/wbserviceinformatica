@@ -503,129 +503,223 @@ a { text-decoration: none; color: inherit; }
 /* ============================================================
    JOYSTICK / DRIFT — destacado
    ============================================================ */
-.drift {
+/* ============================================================
+   DRIFT — cinematica: el joystick y los dos modulos
+   ============================================================
+   Misma maquinaria que .cine-ps y .cine-xbox: la seccion es mas alta que
+   la ventana, el escenario queda sticky, y el JS mapea el avance del
+   scroll a transform/opacity de cada pieza.
+
+   Reparto del trabajo: el JS escribe solo posiciones, opacidades y el tono
+   del halo. El latido del halo y el giro del aro son keyframes de CSS,
+   que corren en el compositor y no cuestan nada en el hilo principal.
+   ============================================================ */
+.cine-drift {
   position: relative;
-  min-height: 100vh;
-  padding: 120px 32px;
-  display: flex; align-items: center; justify-content: center;
-  background:
-    radial-gradient(ellipse at center, rgba(239,68,68,0.12) 0%, transparent 60%),
-    var(--bg);
+  height: 320vh;
+  background: var(--bg);
+  overflow-x: clip;      /* igual que las otras cine: clip no rompe el sticky */
+}
+.cine-drift > .label {
+  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; z-index: 4;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+.drift-aurora {
+  position: absolute; top: 34%; left: 50%;
+  width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239,68,68,0.16) 0%, transparent 62%);
+  pointer-events: none; z-index: 0;
+}
+.cine-drift .stage {
+  position: sticky; top: 0;
+  height: 100vh; width: 100%;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(420px, 1.05fr) 1fr;
+  align-items: center;
 }
-.drift::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(239,68,68,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(239,68,68,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%);
+.cine-drift .services {
+  position: relative; z-index: 3;
+  padding: 0 clamp(20px, 4vw, 72px);
+  max-width: 680px; justify-self: end;
 }
-.drift-inner {
-  position: relative;
-  max-width: 1200px;
-  display: grid; grid-template-columns: 1.2fr 1fr;
-  gap: 80px; align-items: center;
+
+/* El kicker va como texto con un filete al lado, no como pastilla. Las
+   pastillas y las tarjetas con borde redondeado son lo que hace que una
+   pagina parezca plantilla; con tipografia y lineas finas parece estudio. */
+.drift-kicker {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase;
+  font-weight: 700; color: #f87171;
+  margin-bottom: 20px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
-.drift-hot {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(239,68,68,0.12);
-  border: 1px solid rgba(239,68,68,0.3);
-  color: #f87171;
-  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
-  padding: 7px 16px; border-radius: 999px;
-  margin-bottom: 24px;
+.drift-kicker::after {
+  content: ''; flex: 1; max-width: 90px; height: 1px;
+  background: linear-gradient(90deg, rgba(248,113,113,0.5), transparent);
 }
-.drift-hot .pulse {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #f87171;
-  box-shadow: 0 0 12px #f87171;
-  animation: pulse 1.6s ease-in-out infinite;
-}
-.drift h2 {
+
+.cine-drift h2 {
   font-weight: 800; line-height: 0.95; letter-spacing: -0.045em;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
-  margin-bottom: 24px;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  margin-bottom: 20px;
 }
-.drift h2 .red {
+.cine-drift h2 .red {
   background: linear-gradient(135deg, #f87171, #ef4444);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.drift p {
-  color: var(--light); font-size: 1.05rem; line-height: 1.7;
-  margin-bottom: 14px;
+.cine-drift .services p {
+  color: var(--light); font-size: 0.97rem; line-height: 1.65;
+  margin-bottom: 12px; max-width: 54ch;
 }
-.drift .drift-list {
-  list-style: none;
-  margin: 28px 0 36px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  max-width: 600px;
-}
-.drift .drift-list li {
-  display: flex; align-items: center; gap: 10px;
-  color: var(--light); font-size: 0.9rem; font-weight: 500;
-}
-.drift .drift-list li .ico {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: rgba(239,68,68,0.15); color: #f87171;
-  display: grid; place-items: center;
-  flex-shrink: 0;
-}
-.drift .drift-list li .ico svg { width: 12px; height: 12px; }
+.cine-drift .services p strong { color: #fff; font-weight: 600; }
 
-.drift-visual {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  display: grid; place-items: center;
+/* ---------- Los dos precios ----------
+   Sin recuadros: una linea fina arriba de cada columna y otra que las
+   separa. El TMR se destaca con el filete azul y el precio en color. */
+.cine-drift .drift-precios {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px);
+  margin: 30px 0 22px;
 }
-.drift-visual .ring {
-  position: absolute; inset: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(239,68,68,0.2);
-  animation: ringpulse 3s ease-in-out infinite;
+.cine-drift .drift-precio {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1);
 }
-.drift-visual .ring.r2 { inset: 14%; border-color: rgba(239,68,68,0.3); animation-delay: 0.5s; }
-.drift-visual .ring.r3 { inset: 28%; border-color: rgba(239,68,68,0.4); animation-delay: 1s; }
-@keyframes ringpulse {
-  0%, 100% { transform: scale(1); opacity: 0.7; }
-  50%      { transform: scale(1.05); opacity: 1; }
-}
-.drift-visual .stick {
-  position: relative;
-  width: 38%; height: 38%;
-  background: radial-gradient(circle at 30% 30%, #1e293b, #0a0f1c);
-  border-radius: 50%;
-  border: 2px solid #475569;
-  box-shadow:
-    inset 0 -10px 20px rgba(0,0,0,0.6),
-    inset 0 10px 20px rgba(255,255,255,0.06),
-    0 16px 40px rgba(239,68,68,0.3);
-  animation: drift 2.5s ease-in-out infinite;
-}
-.drift-visual .stick::before {
-  content: ""; position: absolute;
-  top: 12%; left: 30%; width: 25%; height: 12%;
-  background: rgba(255,255,255,0.1);
-  border-radius: 50%; filter: blur(4px);
-}
-@keyframes drift {
-  0%   { transform: translate(0, 0); }
-  20%  { transform: translate(-12%, -8%); }
-  40%  { transform: translate(8%, 14%); }
-  60%  { transform: translate(-14%, 10%); }
-  80%  { transform: translate(10%, -12%); }
-  100% { transform: translate(0, 0); }
-}
-.drift-visual .label-bottom {
-  position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+.cine-drift .drift-precio.is-in { opacity: 1; transform: none; }
+.cine-drift .drift-precio.es-top { border-top-color: var(--blue); }
+.drift-precio-nombre {
   font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: #f87171; font-weight: 700;
-  white-space: nowrap;
+  font-weight: 700; color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+.drift-precio.es-top .drift-precio-nombre { color: #93c5fd; }
+.drift-precio-valor {
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem); font-weight: 800;
+  letter-spacing: -0.035em; line-height: 1; color: #fff;
+}
+.drift-precio.es-top .drift-precio-valor { color: #93c5fd; }
+.drift-precio-nota {
+  font-size: 0.82rem; line-height: 1.5; color: var(--light); max-width: 30ch;
+}
+
+/* La letra chica: texto corrido, sin fichas ni pastillas. */
+.cine-drift .services p.drift-letra {
+  font-size: 0.82rem; line-height: 1.55; color: var(--muted);
+  margin-bottom: 4px; max-width: 52ch;
+}
+.cine-drift .services p.drift-letra:last-of-type { margin-bottom: 26px; }
+
+/* ---------- La escena ---------- */
+.cine-drift .images {
+  position: relative; height: 100vh;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  container-type: inline-size;
+}
+.cine-drift .escena {
+  position: relative;
+  width: min(100%, 560px); height: min(78vh, 560px);
+  display: grid; place-items: center;
+  /* el tono viaja de rojo a azul; lo escribe el JS segun el scroll */
+  --d-tono: 239, 68, 68;
+}
+.d-halo {
+  position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(var(--d-tono), 0.42) 0%, rgba(var(--d-tono), 0.14) 40%, transparent 68%);
+  filter: blur(6px);
+  animation: drift-latido 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.d-aro {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(var(--d-tono), 0.26);
+  pointer-events: none;
+  opacity: var(--d-aros, 0);
+  transition: opacity .4s ease;
+}
+.d-aro.a1 { width: 86%; aspect-ratio: 1; }
+.d-aro.a2 {
+  width: 60%; aspect-ratio: 1;
+  border-style: dashed; border-color: rgba(var(--d-tono), 0.38);
+  animation: drift-giro 26s linear infinite;
+}
+
+.d-joy {
+  position: absolute; margin: 0;
+  width: min(68%, 370px);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 22px 30px rgba(0,0,0,0.7));
+}
+.d-joy img { width: 100%; height: auto; display: block; }
+/* La mira marca cual es el stick que falla. Esta medida sobre
+   dualsense-cut.webp (892x646): si se cambia esa imagen hay que volver a
+   buscar donde cae el stick izquierdo, o queda apuntando al aire. */
+.d-mira {
+  position: absolute; left: 33%; top: 45%;
+  width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border: 1px solid rgba(239,68,68,0.75); border-radius: 50%;
+  box-shadow: 0 0 14px rgba(239,68,68,0.5), inset 0 0 10px rgba(239,68,68,0.3);
+  opacity: var(--d-mira, 0);
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+.d-modulos {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(18px, 6cqw, 56px);
+  pointer-events: none;
+}
+.d-mod {
+  margin: 0; position: relative;
+  width: min(38%, 215px);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.d-mod img {
+  width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 20px 26px rgba(0,0,0,0.75)) contrast(1.12) saturate(1.15);
+}
+.d-mod figcaption {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-align: center;
+}
+.d-mod figcaption b {
+  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--light); font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+.d-mod figcaption span { font-size: 1.05rem; font-weight: 800; color: #fff; }
+.d-mod[data-mod="tmr"] figcaption span { color: #93c5fd; }
+
+.d-cartel {
+  position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+  font-weight: 700; white-space: nowrap;
+  color: rgb(var(--d-tono));
+  text-shadow: 0 0 14px rgba(var(--d-tono), 0.6);
+}
+
+@keyframes drift-latido {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%      { transform: scale(1.07); opacity: 1; }
+}
+@keyframes drift-giro { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-halo, .d-aro.a2 { animation: none; }
 }
 
 /* ============================================================
@@ -1255,8 +1349,7 @@ footer.site-footer {
   .equip { width: 100%; }
   .planes-grid, .porque-grid, .ubic-grid { grid-template-columns: 1fr; }
   .galeria-inner { grid-template-columns: 1fr; gap: 36px; }
-  .drift-inner { grid-template-columns: 1fr; gap: 40px; }
-  .drift .drift-list { grid-template-columns: 1fr; }
+  .cine-drift .stage { grid-template-columns: 1fr; grid-template-rows: auto auto; }
   .hero-logo-float { display: none; }
   .footer-inner { grid-template-columns: 1fr; gap: 28px; }
 }
@@ -2370,7 +2463,7 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 
   /* Reducir altura de secciones cinéticas para menor scroll en mobile */
   .cine { height: 220vh; }
-  .cine-ps, .cine-xbox { height: 220vh; }
+  .cine-ps, .cine-xbox, .cine-drift { height: 220vh; }
   .sobre-track { height: 180vh; }
   .planes-cine { height: 260vh; }
 }
@@ -2399,21 +2492,54 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
   }
   .cine .equip-inner img { transform: none !important; }
 
-  /* PS y Xbox: corregir overflow del stage (las imágenes quedaban recortadas) */
-  .cine-ps, .cine-xbox { height: auto !important; }
+  /* PS, Xbox y Drift: corregir overflow del stage (las imágenes quedaban recortadas) */
+  .cine-ps, .cine-xbox, .cine-drift { height: auto !important; }
   .cine-ps .stage,
-  .cine-xbox .stage {
+  .cine-xbox .stage,
+  .cine-drift .stage {
     position: relative !important;
     height: auto !important;
     overflow: visible !important;
     padding: 80px 20px 60px !important;
   }
   .cine-ps .images,
-  .cine-xbox .images {
+  .cine-xbox .images,
+  .cine-drift .images {
     height: auto !important;
     min-height: 36vh !important;
     overflow: visible !important;
   }
+
+  /* Drift en celular: sin recorrido de scroll la historia no se puede
+     contar, asi que se muestra el final —joystick y los dos modulos—
+     todo junto y quieto. Mejor eso que una animacion a tirones. */
+  .cine-drift .services {
+    max-width: none !important; justify-self: stretch !important;
+    padding: 80px 20px 0 !important;
+  }
+  .cine-drift .escena {
+    width: 100% !important; height: auto !important;
+    min-height: 54vh !important;
+    padding: 24px 0 44px;
+  }
+  .cine-drift .d-joy {
+    position: relative !important;
+    transform: none !important; opacity: 1 !important;
+    width: min(56%, 230px) !important;
+    margin-bottom: 14px !important;
+  }
+  .cine-drift .d-modulos { position: relative !important; inset: auto !important; }
+  .cine-drift .d-mod {
+    transform: none !important; opacity: 1 !important;
+    width: min(38%, 130px) !important;
+  }
+  .cine-drift .escena { grid-auto-flow: row; align-content: center; }
+  .cine-drift .d-aro { display: none; }
+  .cine-drift .drift-precios { grid-template-columns: 1fr; gap: 20px; }
+  /* Los precios NO pueden depender de que se dispare la aparicion: si el
+     visitante pasa rapido por la seccion, el observador puede no llegar a
+     avisar y el precio se queda invisible. En celular se muestran siempre. */
+  .cine-drift .drift-precio { opacity: 1 !important; transform: none !important; }
   .cine-ps .equip-inner img,
   .cine-xbox .equip-inner img { transform: none !important; }
   /* Eliminar escala decorativa en mobile */

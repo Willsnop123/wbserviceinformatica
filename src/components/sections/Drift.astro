@@ -1,43 +1,83 @@
 ---
 import CtaBoton from '../layout/CtaBoton.astro';
+import { KITS, INCLUYE, COMPATIBLES, comoTexto } from '../../data/precios';
+import { versionado } from '../../lib/version';
+
+const wa = (texto: string) =>
+  'https://wa.me/5493444569948?text=' + encodeURIComponent(texto);
 ---
 
-<section class="drift" id="drift" data-screen-label="04 Drift">
-  <div class="drift-inner">
-    <div>
-      <div class="drift-hot"><span class="pulse"></span> ESPECIALIDAD DESTACADA</div>
-      <h2>¿Tu joystick<br/>tiene <span class="red">drift?</span></h2>
-      <p>¿El personaje se mueve solo? ¿Los botones no responden bien? Eso es drift, y tiene arreglo.</p>
+<section class="cine-drift" id="drift" data-screen-label="04 Drift">
+  <span class="label">[ 04 — DRIFT ]</span>
+  <div class="drift-aurora"></div>
+
+  <div class="stage">
+    <div class="services">
+      <span class="drift-kicker">Especialidad destacada</span>
+
+      <h2>¿El personaje<br/>se mueve <span class="red">solo?</span></h2>
+
       <p>
-        Cambiamos los analógicos por <strong>módulos de efecto Hall</strong>, que funcionan por campo
-        magnético en vez de por roce. Al no tener piezas que se gasten, no vuelven a driftear: es el
-        mejor repuesto que hay hoy en el mercado, muy por encima del analógico común.
+        Eso es drift. El analógico común funciona por <strong>roce</strong>: se gasta sí o sí,
+        es cuestión de tiempo. Cambiarlo por otro igual es patear el problema para adelante.
       </p>
-      <p>Diagnóstico, cambio, calibración y prueba antes de devolvértelo.</p>
-      <ul class="drift-list">
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> DualSense (PS5)</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> DualShock 4 (PS4)</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> DualShock 3 (PS3)</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Xbox 360 / One / One S / One X</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Xbox Series S / Series X</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Analógicos de efecto Hall</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Calibración y prueba</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Garantía en el trabajo</li>
-      </ul>
+      <p>
+        Los módulos Hall y TMR leen la posición por <strong>campo magnético</strong>, sin piezas
+        que se toquen. Al no haber roce no hay desgaste, que es lo que produce el drift.
+      </p>
+
+      {/* Nada de tarjetas: dos columnas separadas por una linea fina. El TMR
+          se destaca con el filete azul arriba y el precio en color, no con
+          un recuadro. */}
+      <div class="drift-precios">
+        {KITS.map(k => (
+          <div class:list={['drift-precio', k.destacado && 'es-top']}>
+            <span class="drift-precio-nombre">{k.nombre}</span>
+            <span class="drift-precio-valor">{comoTexto(k.valor)}</span>
+            <span class="drift-precio-nota">{k.resumen}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="drift-letra">{INCLUYE}</p>
+      <p class="drift-letra">{COMPATIBLES}</p>
+
       <CtaBoton
-        href="https://wa.me/5493444569948?text=Hola!%20Quiero%20consultar%20por%20reparaci%C3%B3n%20de%20joystick"
+        href={wa('Hola! Quiero consultar por el cambio de analógicos de mi joystick')}
         texto="Consultar por mi joystick"
         variante="wa"
         icono="wa"
         externo
       />
     </div>
-    <div class="drift-visual">
-      <div class="ring r1"></div>
-      <div class="ring r2"></div>
-      <div class="ring r3"></div>
-      <div class="stick"></div>
-      <div class="label-bottom">DRIFT DETECTED</div>
+
+    <div class="images">
+      {/* La escena: entra el joystick, se corre, y suben los dos modulos.
+          El JS solo escribe transform/opacity y el tono del halo; el latido
+          y el giro los hace el CSS, que no cuesta hilo principal. */}
+      <div class="escena" data-drift-escena>
+        <span class="d-halo" data-halo></span>
+        <span class="d-aro a1"></span>
+        <span class="d-aro a2"></span>
+
+        <figure class="d-joy" data-joy>
+          <img src={versionado('/assets/dualsense-cut.webp')} alt="Joystick DualSense de PlayStation 5" loading="lazy" decoding="async" width="892" height="646" />
+          <span class="d-mira" aria-hidden="true"></span>
+        </figure>
+
+        <div class="d-modulos">
+          <figure class="d-mod" data-mod="hall">
+            <img src={versionado('/assets/modulo-hall.webp')} alt="Módulo analógico de efecto Hall" loading="lazy" decoding="async" width="634" height="720" />
+            <figcaption><b>Hall</b><span>{comoTexto(KITS[0].valor)}</span></figcaption>
+          </figure>
+          <figure class="d-mod" data-mod="tmr">
+            <img src={versionado('/assets/modulo-tmr.webp')} alt="Módulo analógico K-Silver TMR" loading="lazy" decoding="async" width="612" height="720" />
+            <figcaption><b>K-Silver TMR</b><span>{comoTexto(KITS[1].valor)}</span></figcaption>
+          </figure>
+        </div>
+
+        <span class="d-cartel" data-cartel>Drift detectado</span>
+      </div>
     </div>
   </div>
 </section>

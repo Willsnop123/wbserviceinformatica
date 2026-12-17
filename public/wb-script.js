@@ -412,6 +412,128 @@ window.__wbInit = function(signal){
   }
   setupPS();
 
+  // ----- Drift: entra el joystick, se corre, y suben los dos modulos -----
+  //
+  // Tres actos sobre el avance del scroll:
+  //   1) entra el joystick con el halo rojo y la mira      -> "drift detectado"
+  //   2) el joystick se achica y se va arriba; suben el Hall y el TMR
+  //   3) quedan los dos modulos, halo azul                 -> "sin drift"
+  //
+  // El tono viaja de rojo a azul en una variable CSS, asi el halo, los aros
+  // y el cartel cambian juntos sin que el JS los toque uno por uno.
+  function setupDrift(){
+    const section = document.getElementById('drift');
+    if(!section) return;
+    const escena = section.querySelector('[data-drift-escena]');
+    if(!escena) return;
+
+    const joy     = section.querySelector('[data-joy]');
+    const cartel  = section.querySelector('[data-cartel]');
+    const mods    = section.querySelectorAll('[data-mod]');
+    const services = section.querySelector('.services');
+    const heading  = services && services.querySelector('h2');
+    const parrafos = services ? services.querySelectorAll('p, .drift-precio') : [];
+    const revelables = [heading, ...parrafos].filter(Boolean);
+
+    const ROJO = [239, 68, 68];
+    const AZUL = [59, 130, 246];
+    const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
+    // Ventanas de cada pieza dentro del avance total de la seccion.
+    const VENT = {
+      joyEntra: [0.00, 0.26],
+      joySale:  [0.34, 0.58],
+      hall:     [0.40, 0.70],
+      tmr:      [0.50, 0.80],
+    };
+
+    function update(){
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = section.offsetHeight - vh;
+      if(total <= 0){ sinRecorridoDrift(); return; }
+      const p = clamp(-rect.top / total, 0, 1);
+
+      // ---- tono: rojo hasta 0.40, azul desde 0.70 ----
+      const t = remap(p, 0.40, 0.70);
+      escena.style.setProperty('--d-tono', mezcla(ROJO, AZUL, t).join(', '));
+
+      // ---- joystick ----
+      const entra = easeOutBack(remap(p, ...VENT.joyEntra));
+      const sale  = easeOut(remap(p, ...VENT.joySale));
+      if(joy){
+        // Al irse queda de fondo, no al lado: sube mas y se apaga casi del
+        // todo. Con un 0.28 de opacidad se le vian los mangos entre los dos
+        // modulos y ensuciaba la lectura.
+        const y     = (1 - entra) * 90 - sale * 60;
+        const esc   = (0.72 + entra * 0.28) * (1 - sale * 0.42);
+        const opac  = easeOut(remap(p, 0, 0.12)) * (1 - sale * 0.85);
+        joy.style.transform = `translate3d(0, ${y.toFixed(2)}%, 0) scale(${esc.toFixed(3)})`;
+        joy.style.opacity = opac.toFixed(3);
+        joy.style.setProperty('--d-mira', (entra > 0.6 && sale < 0.25 ? 1 : 0));
+      }
+
+      // ---- los dos modulos ----
+      let arriba = 0;
+      mods.forEach(mod => {
+        const win = VENT[mod.dataset.mod];
+        if(!win) return;
+        const local  = remap(p, ...win);
+        const suave  = easeOutBack(local);
+        const y      = (1 - suave) * 115;
+        const esc    = 0.58 + suave * 0.42;
+        const opac   = easeOut(remap(local, 0, 0.3));
+        mod.style.transform = `translate3d(0, ${y.toFixed(2)}%, 0) scale(${esc.toFixed(3)})`;
+        mod.style.opacity = opac.toFixed(3);
+        if(local > 0.9) arriba++;
+      });
+
+      escena.style.setProperty('--d-aros', (p > 0.46 ? 1 : 0));
+
+      // ---- cartel ----
+      if(cartel){
+        const texto = p < 0.38 ? 'Drift detectado'
+                    : arriba < mods.length ? 'Dos caminos'
+                    : 'Sin drift';
+        if(cartel.textContent !== texto) cartel.textContent = texto;
+      }
+    }
+
+    // Pantallas chicas: el CSS pasa la seccion a flujo normal, no hay
+    // recorrido que mapear. Se limpian los estilos en linea para que no
+    // quede nada invisible ni encogido.
+    function sinRecorridoDrift(){
+      if(joy){ joy.style.transform=''; joy.style.opacity='';
+               joy.style.setProperty('--d-mira', 0); }
+      mods.forEach(m => { m.style.transform=''; m.style.opacity=''; });
+      escena.style.setProperty('--d-tono', AZUL.join(', '));
+      escena.style.setProperty('--d-aros', 1);
+      if(cartel) cartel.textContent = 'Sin drift';
+    }
+
+    let ticking = false;
+    function onScroll(){
+      if(!ticking){
+        requestAnimationFrame(() => { revelar(revelables); update(); ticking = false; });
+        ticking = true;
+      }
+    }
+    on(window, 'scroll', onScroll, { passive: true });
+    on(window, 'resize', update);
+    update();
+
+    const io = newIO(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('is-in');
+        else if(e.boundingClientRect.top > 0) e.target.classList.remove('is-in');
+      });
+    }, { threshold: 0.25 });
+    revelables.forEach(el => io.observe(el));
+
+    revelarAlAsentarse(revelables);
+  }
+  setupDrift();
+
   // ----- Xbox: deslizan desde costados con snap + glitch verde -----
   function setupXbox(){
     const section = document.getElementById('xbox');
@@ -730,7 +852,7 @@ window.__wbInit = function(signal){
   // kickers y ademas les quitan is-in al salir. Si este observer las tocara,
   // los dos se pisarian. Por eso se excluyen y el resto se toma por defecto:
   // asi una seccion nueva revela su kicker sin tener que anotarse en una lista.
-  const CINEMATICAS = '.hero, .cine, .cine-ps, .cine-xbox, .drift';
+  const CINEMATICAS = '.hero, .cine, .cine-ps, .cine-xbox, .cine-drift';
   const genericos = [...document
     .querySelectorAll('.kicker, .planes h2, .galeria-text h2, .ubic-head h2, .porque-head h2, .porque-head p')]
     .filter(el => !el.closest(CINEMATICAS));
