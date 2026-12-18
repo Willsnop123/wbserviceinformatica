@@ -3794,8 +3794,29 @@ body.menu-open .nav { transform: translateY(0) !important; }
 .social-btn.ig:hover, .social-btn.ig:focus-visible { color: #e1306c; }
 .social-btn.fb:hover, .social-btn.fb:focus-visible { color: #1877f2; }
 .social-btn.wa:hover, .social-btn.wa:focus-visible { color: #25d366; }
-/* TikTok es negro y no se veria sobre fondo oscuro: va con su rosa. */
-.social-btn.tt:hover, .social-btn.tt:focus-visible { color: #fe2c55; }
+/* ---------- TikTok: el efecto de colores corridos ----------
+   El logo de TikTok es el mismo dibujo tres veces: celeste y rosa
+   asomando corridos por detras, y el blanco encima. Como en esta seccion
+   todos los iconos estan grises en reposo y se encienden al acercarse,
+   aca los colores arrancan escondidos y encimados, y se separan al pasar
+   el cursor. El negro del logo original no sirve sobre fondo oscuro, asi
+   que el de adelante va a blanco. */
+.social-btn.tt:hover, .social-btn.tt:focus-visible { color: #fff; }
+.social-btn.tt .tt-cian,
+.social-btn.tt .tt-rosa {
+  opacity: 0;
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.social-btn.tt:hover .tt-cian,
+.social-btn.tt:focus-visible .tt-cian {
+  opacity: 1;
+  transform: translate(-1.2px, -0.6px);
+}
+.social-btn.tt:hover .tt-rosa,
+.social-btn.tt:focus-visible .tt-rosa {
+  opacity: 1;
+  transform: translate(1.2px, 0.6px);
+}
 .social-btn.yt:hover, .social-btn.yt:focus-visible { color: #ff0000; }
 
 .social-btn:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 6px; }
@@ -3820,6 +3841,13 @@ body.menu-open .nav { transform: translateY(0) !important; }
 @media (prefers-reduced-motion: reduce) {
   .social-btn { transition: color .35s ease; }
   .social-btn:hover, .social-btn:focus-visible { transform: none; }
+  /* El color se mantiene; lo que se saca es el deslizamiento. */
+  .social-btn.tt .tt-cian,
+  .social-btn.tt .tt-rosa { transition: opacity .3s ease; }
+  .social-btn.tt:hover .tt-cian,
+  .social-btn.tt:focus-visible .tt-cian { transform: translate(-1.2px, -0.6px); }
+  .social-btn.tt:hover .tt-rosa,
+  .social-btn.tt:focus-visible .tt-rosa { transform: translate(1.2px, 0.6px); }
 }
 
 /* ============================================================
