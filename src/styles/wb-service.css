@@ -17,6 +17,11 @@
   --blue:      #2563eb;
   --blue-soft: #3b82f6;
   --blue-glow: rgba(37,99,235,0.22);
+  /* Color de la palabra acentuada de los titulos. Antes cada titulo
+     llevaba un degradado recortado sobre el texto; el degradado sobre
+     el texto es de los adornos que delatan una pagina armada con IA,
+     asi que ahora es un color plano y sale de un solo lado. */
+  --acento:    #60a5fa;
   --green:     #10b981;
   --amber:     #f59e0b;
   --red:       #ef4444;
@@ -213,9 +218,7 @@ a { text-decoration: none; color: inherit; }
   animation: heroFadeUp 1s ease-out .25s forwards;
 }
 .hero h1 .accent {
-  background: linear-gradient(135deg, var(--blue-soft), #818cf8);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 .hero-sub {
   font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
@@ -344,14 +347,6 @@ a { text-decoration: none; color: inherit; }
 }
 .cine.alt { background: var(--bg-2); }
 
-.cine .label {
-  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--muted); font-weight: 600;
-  z-index: 4;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-}
-
 .cine .stage {
   position: sticky; top: 0;
   height: 100vh; width: 100%;
@@ -387,9 +382,7 @@ a { text-decoration: none; color: inherit; }
 }
 .services h2.is-in { opacity: 1; transform: translateX(0); transition-delay: .15s; }
 .services h2 .accent {
-  background: linear-gradient(135deg, var(--blue-soft) 0%, #818cf8 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 
 .services ul {
@@ -520,12 +513,6 @@ a { text-decoration: none; color: inherit; }
   background: var(--bg);
   overflow-x: clip;      /* igual que las otras cine: clip no rompe el sticky */
 }
-.cine-drift > .label {
-  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--muted); font-weight: 600; z-index: 4;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-}
 .drift-aurora {
   position: absolute; top: 34%; left: 50%;
   width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
@@ -548,19 +535,20 @@ a { text-decoration: none; color: inherit; }
   max-width: 680px; justify-self: end;
 }
 
-/* El kicker va como texto con un filete al lado, no como pastilla. Las
-   pastillas y las tarjetas con borde redondeado son lo que hace que una
-   pagina parezca plantilla; con tipografia y lineas finas parece estudio. */
+/* El kicker va como texto, no como pastilla: las pastillas sobre el titulo
+   son de las cosas que hacen que una pagina parezca plantilla.
+
+   Tampoco va en monoespaciada ni con el filete que se desvanece al lado.
+   Mayuscula muy espaciada + monoespaciada + rayita es el "rotulo tecnico",
+   el adorno que mas delata a una pagina armada con IA: imita la etiqueta de
+   un plano tecnico sin ser una. Queda el mismo texto en la tipografia del
+   sitio, con el espaciado justo para que se lea como antetitulo y no como
+   codigo de pieza. */
 .drift-kicker {
-  display: flex; align-items: center; gap: 12px;
-  font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase;
+  display: block;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
   font-weight: 700; color: #f87171;
-  margin-bottom: 20px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-}
-.drift-kicker::after {
-  content: ''; flex: 1; max-width: 90px; height: 1px;
-  background: linear-gradient(90deg, rgba(248,113,113,0.5), transparent);
+  margin-bottom: 18px;
 }
 
 .cine-drift h2 {
@@ -569,9 +557,7 @@ a { text-decoration: none; color: inherit; }
   margin-bottom: 20px;
 }
 .cine-drift h2 .red {
-  background: linear-gradient(135deg, #f87171, #ef4444);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #f87171;
 }
 .cine-drift .services p {
   color: var(--light); font-size: 0.97rem; line-height: 1.65;
@@ -602,9 +588,8 @@ a { text-decoration: none; color: inherit; }
 .drift-precio.is-in { opacity: 1; transform: none; }
 .drift-precio.es-top { border-top-color: var(--blue); }
 .drift-precio-nombre {
-  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
   font-weight: 700; color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 .drift-precio.es-top .drift-precio-nombre { color: #93c5fd; }
 .drift-precio-valor {
@@ -701,9 +686,8 @@ a { text-decoration: none; color: inherit; }
   text-align: center;
 }
 .d-mod figcaption b {
-  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--light); font-weight: 700;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 .d-mod figcaption span { font-size: 1.05rem; font-weight: 800; color: #fff; }
 .d-mod[data-mod="tmr"] figcaption span { color: #93c5fd; }
@@ -850,16 +834,10 @@ a { text-decoration: none; color: inherit; }
   color: var(--light); font-size: 1.05rem; line-height: 1.7;
   margin-bottom: 32px;
 }
-.gal-stats {
-  display: flex; gap: 32px; margin: 32px 0;
-}
-.gal-stat-n {
-  font-weight: 800; font-size: 1.8rem; color: var(--blue-soft);
-  line-height: 1; margin-bottom: 4px;
-}
-.gal-stat-l {
-  color: var(--muted); font-size: 0.7rem;
-  letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+/* Reemplaza a las tres cifras gigantes que no median nada. */
+.galeria-text p.gal-detalle {
+  color: var(--muted); font-size: 0.9rem; line-height: 1.6;
+  margin-bottom: 28px;
 }
 .btn-blue {
   display: inline-flex; align-items: center; gap: 10px;
@@ -1074,9 +1052,7 @@ a { text-decoration: none; color: inherit; }
   filter: blur(0);
 }
 .sobre-title .accent {
-  background: linear-gradient(135deg, var(--blue-soft), #818cf8);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 
 .sobre-paragraph {
@@ -1241,9 +1217,7 @@ a { text-decoration: none; color: inherit; }
   margin: 0 0 56px;
 }
 .redes h2 .accent {
-  background: linear-gradient(135deg, var(--blue-soft), #818cf8);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 
 /* ===== Botones sociales =====
@@ -1329,7 +1303,6 @@ footer.site-footer {
   .hero-btns { flex-direction: column; align-items: stretch; }
   .btn-wa, .btn-ghost { justify-content: center; }
   .planes, .porque, .ubic, .redes, .galeria-cta { padding: 80px 20px; }
-  .gal-stats { gap: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1356,15 +1329,6 @@ footer.site-footer {
 }
 .cine-ps { background: var(--bg-2); }
 .cine-xbox { background: #06120c; }
-
-.cine-ps > .label,
-.cine-xbox > .label {
-  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--muted); font-weight: 600;
-  z-index: 4;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-}
 
 .cine-ps .stage,
 .cine-xbox .stage {
@@ -1544,9 +1508,7 @@ footer.site-footer {
   opacity: 0.6;
 }
 .cine-xbox .services h2 .accent {
-  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #34d399;
 }
 .cine-xbox .kicker { color: #34d399; }
 .cine-xbox .kicker .bar { background: #34d399; }
@@ -1615,13 +1577,6 @@ footer.site-footer {
   background: var(--bg);
   overflow: clip;
 }
-.planes-cine > .label {
-  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--muted); font-weight: 600;
-  z-index: 4;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-}
 .planes-stage {
   position: sticky; top: 0;
   height: 100vh; width: 100%;
@@ -1664,9 +1619,7 @@ footer.site-footer {
   color: var(--text);
 }
 .planes-head h2 .accent {
-  background: linear-gradient(135deg, var(--blue-soft) 0%, #818cf8 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 .planes-head p {
   color: var(--muted);
@@ -2626,9 +2579,7 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
   margin-bottom: 20px;
 }
 .resenas-head h2 .accent {
-  background: linear-gradient(135deg, var(--blue-soft), #818cf8);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 /* ===== Rating pill (badge superior) ===== */
 .rating-pill {
@@ -2893,8 +2844,7 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
   margin-bottom: 18px;
 }
 .page-head h1 .accent {
-  background: linear-gradient(135deg, var(--blue-soft), #818cf8);
-  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 .page-head p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
 
@@ -2905,8 +2855,7 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 .crumbs + .page-head { padding-top: 30px; }
 
 .servicios-grid-sec .porque-head h2 .accent {
-  background: linear-gradient(135deg, var(--blue-soft), #818cf8);
-  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  color: var(--acento);
 }
 
 /* ============================================================
@@ -3653,8 +3602,6 @@ body.menu-open .nav { transform: translateY(0) !important; }
   font-weight: 600;
   color: var(--blue-soft);
 }
-.sd-mas svg { transition: transform .35s ease; }
-.sd-panel:hover .sd-mas svg { transform: translateX(5px); }
 
 /* Entrada en cascada al aparecer la seccion, igual que las tarjetas que
    habia antes. */
@@ -3884,9 +3831,7 @@ body.menu-open .nav { transform: translateY(0) !important; }
   margin-bottom: 16px;
 }
 .kit-home h2 .red {
-  background: linear-gradient(135deg, #f87171, #ef4444);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #f87171;
 }
 /* Son dos parrafos: el problema y lo que se siente con el modulo nuevo.
    Pegados se leian como uno solo de seis renglones. */
@@ -3902,15 +3847,14 @@ body.menu-open .nav { transform: translateY(0) !important; }
   font-size: 0.8rem; color: var(--muted); margin-bottom: 22px; max-width: 46ch;
 }
 .kit-link {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-block;
   font-size: 0.9rem; font-weight: 600; color: #93c5fd;
   text-decoration: none;
   border-bottom: 1px solid rgba(147,197,253,0.35);
   padding-bottom: 3px;
-  transition: color .25s ease, border-color .25s ease, gap .25s ease;
+  transition: color .25s ease, border-color .25s ease;
 }
-.kit-link:hover { color: #fff; border-color: #fff; gap: 12px; }
-.kit-link svg { width: 16px; height: 16px; }
+.kit-link:hover { color: #fff; border-color: #fff; }
 
 .kit-figura {
   position: relative;

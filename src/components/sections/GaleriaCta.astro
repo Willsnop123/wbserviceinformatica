@@ -7,12 +7,15 @@ import CtaBoton from '../layout/CtaBoton.astro';
 
     <div class="galeria-text" data-fade>
       <h2>El trabajo<br/>habla solo.</h2>
-      <p>Deslizá la imagen y mirá la diferencia. Cada reparación queda documentada — entrar a la galería y ver todos los casos.</p>
-      <div class="gal-stats">
-        <div><div class="gal-stat-n">PC</div><div class="gal-stat-l">Notebooks y desktop</div></div>
-        <div><div class="gal-stat-n">PS3·4·5</div><div class="gal-stat-l">PlayStation</div></div>
-        <div><div class="gal-stat-n">100%</div><div class="gal-stat-l">Casos reales</div></div>
-      </div>
+      {/* La instruccion y nada mas: que hay para ver lo dice la linea de
+          abajo y entrar a la galeria lo dice el boton. */}
+      <p>Deslizá la imagen y mirá la diferencia.</p>
+      {/* Antes esto eran tres "cifras" que no contaban nada: PC, PS3·4·5 y
+          un "100% casos reales". La cifra gigante que no mide nada es de los
+          adornos que delatan una pagina armada con IA, y el 100% ademas no
+          se puede comprobar. Queda una linea de texto que dice lo mismo sin
+          disfrazarse de dato. */}
+      <p class="gal-detalle">PC y notebooks, PlayStation y Xbox. Cada trabajo con su foto antes y después.</p>
       <CtaBoton href="/galeria/" texto="Ver galería completa" variante="azul" />
     </div>
 
