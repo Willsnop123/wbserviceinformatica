@@ -32,7 +32,6 @@ const links = [
     {links.map((link, i) => (
       <li>
         <a href={link.href} class="mob-link" aria-current={active === link.key ? 'page' : undefined}>
-          <span class="mob-num">{String(i + 1).padStart(2, '0')}</span>
           <span class="mob-label">{link.label}</span>
           <span class="mob-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </a>

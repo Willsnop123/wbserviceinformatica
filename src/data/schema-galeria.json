@@ -5,7 +5,7 @@
         "@type": "CollectionPage",
         "@id": "https://wbserviceinformatica.com.ar/galeria.html",
         "url": "https://wbserviceinformatica.com.ar/galeria.html",
-        "name": "Galería de Trabajos — WB Service",
+        "name": "Galería de Trabajos de WB Service",
         "description": "Galería de reparaciones reales con fotos antes y después: PS4, PS3, Xbox One, joysticks y PC en Gualeguay, Entre Ríos.",
         "inLanguage": "es-AR",
         "isPartOf": { "@id": "https://wbserviceinformatica.com.ar/#website" },

@@ -1,5 +1,5 @@
 /* ============================================================
-   WB Service — Galería de trabajos
+   WB Service, galeria de trabajos
    ============================================================ */
 window.__galeriaInit = function(signal){
   'use strict';
@@ -24,35 +24,35 @@ window.__galeriaInit = function(signal){
   // ===== DATOS DE TRABAJOS =====
   const trabajos = [
     {
-      titulo: "PS4 — Limpieza completa y pasta térmica",
+      titulo: "PS4: limpieza completa y pasta térmica",
       resultado: "Temperatura bajó de 85°C a 68°C",
       antes:   "/imagenes/ps4-antes.webp",
       despues: "/imagenes/ps4-despues.webp",
       cat: "playstation"
     },
     {
-      titulo: "PC Gamer — Mantenimiento completo",
+      titulo: "PC Gamer: mantenimiento completo",
       resultado: "Limpieza de componentes y nueva pasta térmica",
       antes:   "/imagenes/pc-antes.webp",
       despues: "/imagenes/pc-despues.webp",
       cat: "pc"
     },
     {
-      titulo: "Joystick PS5 — Reparación de drift",
+      titulo: "Joystick PS5: reparación de drift",
       resultado: "Cambio de potenciómetros y calibración",
       antes:   "/imagenes/joystick-antes.webp",
       despues: "/imagenes/joystick-despues.webp",
       cat: "joystick"
     },
     {
-      titulo: "PS3 — Limpieza y mantenimiento",
+      titulo: "PS3: limpieza y mantenimiento",
       resultado: "Prevención de fallos por calor",
       antes:   "/imagenes/ps3-antes.webp",
       despues: "/imagenes/ps3-despues.webp",
       cat: "playstation"
     },
     {
-      titulo: "Xbox One — Mantenimiento preventivo",
+      titulo: "Xbox One: mantenimiento preventivo",
       resultado: "Limpieza interna y cambio de pasta térmica",
       antes:   "/imagenes/xbox-antes.webp",
       despues: "/imagenes/xbox-despues.webp",
@@ -184,7 +184,7 @@ window.__galeriaInit = function(signal){
   // Antes esto no existia: el HTML llamaba a las funciones desde atributos
   // onclick. Cuando el script paso a envolverse en __galeriaInit para poder
   // re-arrancar con la navegacion sin recarga, todas esas funciones quedaron
-  // dentro de la clausura — y un onclick del HTML solo encuentra lo que esta
+  // dentro de la clausura, y un onclick del HTML solo encuentra lo que esta
   // colgado de window. Resultado: ni los filtros ni las imagenes respondian,
   // y sin un solo error en consola, porque llamar a algo inexistente desde
   // un atributo no rompe nada: simplemente no pasa.

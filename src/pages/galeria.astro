@@ -10,7 +10,7 @@ import '../styles/portal.css';
 import '../styles/marca.css';
 import schema from '../data/schema-galeria.json';
 
-const title = 'Galería de Trabajos — Antes y Después | WB Service Gualeguay';
+const title = 'Galería de Trabajos: antes y después | WB Service Gualeguay';
 const description = 'Galería de reparaciones reales de WB Service en Gualeguay: PS4, PS3, Xbox One, joysticks y PC antes y después. Resultados comprobables de cada trabajo.';
 ---
 
@@ -71,7 +71,7 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
     </a>
     <div class="header-right">
       <div style="color:var(--muted); font-size:0.82rem; font-weight:600;">
-        <i class="fas fa-images" style="margin-right:6px; color:var(--blue-soft);"></i>Galería de Trabajos
+        Galería de Trabajos
       </div>
       <a href="/" class="header-back">
         <i class="fas fa-arrow-left"></i> <span>Volver al inicio</span>
@@ -82,9 +82,8 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
 
 <!-- HERO -->
 <div class="galeria-hero">
-  <div class="hero-badge"><i class="fas fa-star"></i> Resultados reales de clientes en Gualeguay</div>
-  <h1>Los resultados hablan<br>por sí solos</h1>
-  <p>Cada trabajo es una historia de reparación real. Hacé clic en cualquier imagen para ver la comparación completa.</p>
+  <h1>Antes y después</h1>
+  <p>Trabajos del taller, fotografiados antes de empezar y al terminar. Tocá cualquiera para ver la comparación completa.</p>
 </div>
 
 <!-- FILTROS -->
@@ -124,9 +123,9 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
       <div class="card-cat-badge"><i class="fab fa-playstation"></i> PS4</div>
     </div>
     <div class="card-info">
-      <div class="card-titulo">PS4 — Limpieza completa y pasta térmica</div>
-      <div class="card-resultado"><i class="fas fa-thermometer-half"></i> Temperatura bajó de 85°C a 68°C</div>
-      <button class="card-ver-mas">Ver en detalle <i class="fas fa-arrow-right"></i></button>
+      <div class="card-titulo">PS4: limpieza completa y pasta térmica</div>
+      <div class="card-resultado">Temperatura bajó de 85°C a 68°C</div>
+      <button class="card-ver-mas">Ver en detalle</button>
     </div>
   </div>
 
@@ -145,9 +144,9 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
       <div class="card-cat-badge"><i class="fas fa-desktop"></i> PC</div>
     </div>
     <div class="card-info">
-      <div class="card-titulo">PC Gamer — Mantenimiento completo</div>
-      <div class="card-resultado"><i class="fas fa-check-circle"></i> Limpieza de componentes y nueva pasta térmica</div>
-      <button class="card-ver-mas">Ver en detalle <i class="fas fa-arrow-right"></i></button>
+      <div class="card-titulo">PC Gamer: mantenimiento completo</div>
+      <div class="card-resultado">Limpieza de componentes y nueva pasta térmica</div>
+      <button class="card-ver-mas">Ver en detalle</button>
     </div>
   </div>
 
@@ -166,9 +165,9 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
       <div class="card-cat-badge" style="color:#10b981;"><i class="fas fa-gamepad"></i> Joystick</div>
     </div>
     <div class="card-info">
-      <div class="card-titulo">Joystick PS5 — Reparación de drift</div>
-      <div class="card-resultado"><i class="fas fa-check-circle"></i> Cambio de potenciómetros y calibración</div>
-      <button class="card-ver-mas">Ver en detalle <i class="fas fa-arrow-right"></i></button>
+      <div class="card-titulo">Joystick PS5: reparación de drift</div>
+      <div class="card-resultado">Cambio de potenciómetros y calibración</div>
+      <button class="card-ver-mas">Ver en detalle</button>
     </div>
   </div>
 
@@ -187,9 +186,9 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
       <div class="card-cat-badge"><i class="fab fa-playstation"></i> PS3</div>
     </div>
     <div class="card-info">
-      <div class="card-titulo">PS3 — Limpieza y mantenimiento</div>
-      <div class="card-resultado"><i class="fas fa-shield-alt"></i> Prevención de fallos por calor</div>
-      <button class="card-ver-mas">Ver en detalle <i class="fas fa-arrow-right"></i></button>
+      <div class="card-titulo">PS3: limpieza y mantenimiento</div>
+      <div class="card-resultado">Prevención de fallos por calor</div>
+      <button class="card-ver-mas">Ver en detalle</button>
     </div>
   </div>
 
@@ -208,9 +207,9 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
       <div class="card-cat-badge" style="color:#22c55e;"><i class="fab fa-xbox"></i> Xbox</div>
     </div>
     <div class="card-info">
-      <div class="card-titulo">Xbox One — Mantenimiento preventivo</div>
-      <div class="card-resultado"><i class="fas fa-check-circle"></i> Limpieza interna y cambio de pasta térmica</div>
-      <button class="card-ver-mas">Ver en detalle <i class="fas fa-arrow-right"></i></button>
+      <div class="card-titulo">Xbox One: mantenimiento preventivo</div>
+      <div class="card-resultado">Limpieza interna y cambio de pasta térmica</div>
+      <button class="card-ver-mas">Ver en detalle</button>
     </div>
   </div>
 
@@ -218,15 +217,14 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
 
 <!-- EMPTY STATE -->
 <div class="empty-state" id="empty-state">
-  <i class="fas fa-search"></i>
-  <p>No hay trabajos en esta categoría todavía.<br>¡Pronto agregamos más!</p>
+  <p>Todavía no hay trabajos en esta categoría.</p>
 </div>
 
 <!-- CTA BOTTOM -->
 <div style="padding: 0 24px;">
   <div class="galeria-cta">
     <h3>¿Tu equipo necesita este tratamiento?</h3>
-    <p>Turno el mismo día, presupuesto sin compromiso y seguimiento por WhatsApp de todo el proceso.</p>
+    <p>Turno en 24 hs, presupuesto sin cargo y seguimiento por WhatsApp mientras el equipo está en el taller.</p>
     <CtaBoton
       href="https://wa.me/5493444569948?text=Hola%21%20Vi%20la%20galer%C3%ADa%20y%20quiero%20consultar%20por%20mi%20equipo"
       texto="Consultar por mi equipo"
@@ -244,7 +242,7 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
 <footer class="galeria-footer">
   <a href="/"><i class="fas fa-arrow-left"></i> Volver a WB Service</a>
   <span class="ft-sep">·</span>
-  <span>© 2026 WB Service — Gualeguay, Entre Ríos</span>
+  <span>© 2026 WB Service. Gualeguay, Entre Ríos</span>
   <span class="ft-sep">·</span>
   <a href="https://wa.me/5493444569948" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
 </footer>
@@ -254,7 +252,7 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
   <div class="lightbox-header">
     <div>
       <div class="lightbox-titulo" id="lb-titulo">Trabajo</div>
-      <div class="lightbox-subtitulo" id="lb-subtitulo"><i class="fas fa-check-circle"></i> <span></span></div>
+      <div class="lightbox-subtitulo" id="lb-subtitulo"><span></span></div>
     </div>
     <button class="lightbox-cerrar" data-lb-cerrar><i class="fas fa-times"></i></button>
   </div>
@@ -273,7 +271,7 @@ const description = 'Galería de reparaciones reales de WB Service en Gualeguay:
     <span class="lb-label despues">DESPUÉS</span>
   </div>
 
-  <div class="lb-hint"><i class="fas fa-hand-point-left" style="margin-right:6px;"></i>Arrastrá el divisor para comparar</div>
+  <div class="lb-hint">Arrastrá el divisor para comparar</div>
 
   <div class="lightbox-controles">
     <button class="lb-btn" data-lb-nav="-1"><i class="fas fa-chevron-left"></i></button>

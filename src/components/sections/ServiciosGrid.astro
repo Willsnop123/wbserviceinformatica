@@ -25,7 +25,7 @@ import { versionado } from '../../lib/version';
 /* Las fotos llevan el hash de su contenido pegado a la URL.
    Sin eso, cambiar una imagen conservando el nombre no llega a nadie: el
    navegador ya tiene esa URL guardada y sigue mostrando la anterior.
-   Paso con estas cuatro — el archivo nuevo estaba publicado y la pagina
+   Paso con estas cuatro: el archivo nuevo estaba publicado y la pagina
    seguia mostrando las viejas. */
 const servicios = [
   {
@@ -84,7 +84,6 @@ const servicios = [
                 detalle de cada uno, y asi los lee Google igual que antes
                 con las tarjetas. */}
             <div class="sd-texto">
-              <span class="sd-num">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="sd-titulo">{s.titulo}</h3>
               <p class="sd-desc">{s.texto}</p>
               <span class="sd-mas">Ver detalle</span>

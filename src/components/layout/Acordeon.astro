@@ -29,7 +29,6 @@ const { id, items } = Astro.props;
     <li class="acc-item">
       <details name={`acc-${id}`} class="acc-det">
         <summary class="acc-cab">
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
           <span class="title">{item.titulo}</span>
           <span class="acc-signo" aria-hidden="true"></span>
         </summary>
