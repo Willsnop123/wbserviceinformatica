@@ -1105,25 +1105,31 @@ a { text-decoration: none; color: inherit; }
   margin-bottom: 18px;
 }
 .porque-head p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
-.porque-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+/* Seis razones, sin encerrar ninguna.
+
+   Antes cada una era una tarjeta: fondo propio, borde de 1px, esquina
+   redondeada de 14px, un iconito generico en su cuadradito azul y la
+   tarjeta levantandose en hover. Seis rectangulos iguales con un dibujito
+   adentro es exactamente lo que hace que una pagina parezca plantilla, y
+   el icono no agregaba nada que el titulo no dijera.
+
+   Queda la grilla, pero separada con aire y una linea de 1px arriba de
+   cada una. El titulo manda y el icono no esta. */
+.porque-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px);
+}
 .pq-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 32px;
-  transition: transform .25s ease, border-color .25s ease;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
   opacity: 0; transform: translateY(28px);
 }
 .pq-card.in { opacity: 1; transform: translateY(0); transition: opacity .8s ease, transform .8s ease; }
-.pq-card:hover { transform: translateY(-6px); border-color: rgba(37,99,235,0.4); }
-.pq-card .ico {
-  width: 50px; height: 50px; border-radius: 12px;
-  background: rgba(37,99,235,0.15); color: var(--blue-soft);
-  display: grid; place-items: center;
-  margin-bottom: 22px;
+/* El marcado usa h3; la regla vieja apuntaba a h4 y no se aplicaba nunca. */
+.pq-card h3 {
+  font-weight: 700; font-size: 1.05rem; margin-bottom: 8px;
+  letter-spacing: -0.02em;
 }
-.pq-card .ico svg { width: 22px; height: 22px; }
-.pq-card h4 { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
 .pq-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
 
 /* ============================================================
@@ -1142,27 +1148,23 @@ a { text-decoration: none; color: inherit; }
   margin-bottom: 18px;
 }
 .ubic-head p { color: var(--muted); font-size: 1.05rem; }
+/* Dos columnas, no dos tarjetas: las separa el aire y una linea de 1px
+   arriba de cada una. El iconito en su cuadradito azul al lado del titulo
+   era otra cajita adentro de la cajita, y no decia nada. */
 .ubic-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
 }
 .ubic-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
 }
 .ubic-card h3 {
-  display: flex; align-items: center; gap: 12px;
   color: var(--blue-soft);
-  font-size: 1.05rem; font-weight: 700;
-  margin-bottom: 24px;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 14px;
 }
-.ubic-card h3 .ico {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: rgba(37,99,235,0.15);
-  display: grid; place-items: center;
-}
-.ubic-card h3 .ico svg { width: 18px; height: 18px; }
 .ubic-item {
   display: flex; gap: 14px; align-items: flex-start;
   padding: 14px 0;
@@ -1882,38 +1884,6 @@ footer.site-footer {
   animation: dotPulse 1.6s ease-in-out infinite;
 }
 
-.sobre-pillars {
-  margin-top: 36px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-.pillar {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px 18px;
-  display: flex; flex-direction: column;
-  gap: 4px;
-}
-.pillar-ico {
-  width: 28px; height: 28px;
-  border-radius: 8px;
-  background: rgba(37,99,235,0.15);
-  color: var(--blue-soft);
-  display: grid; place-items: center;
-  margin-bottom: 6px;
-}
-.pillar-ico svg { width: 16px; height: 16px; }
-.pillar-t {
-  font-weight: 700; font-size: 15px;
-  color: var(--text); letter-spacing: -0.02em;
-}
-.pillar-d {
-  font-size: 12px;
-  color: var(--muted);
-}
-
 /* Mobile */
 @media (max-width: 920px) {
   .cine-ps .stage,
@@ -1932,7 +1902,6 @@ footer.site-footer {
   .sobre-layout { grid-template-columns: 1fr; gap: 24px; }
   .sobre-photo { max-width: 360px; margin: 0 auto; max-height: 280px; }
   .sobre-stage { overflow: visible; align-items: flex-start; padding-top: 84px; padding-bottom: 48px; }
-  .sobre-pillars { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cine-ps .equip-inner,
@@ -2232,9 +2201,6 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 
 /* ---- Ajustes extra en pantallas pequeñas ---- */
 @media (max-width: 600px) {
-  .sobre-pillars {
-    grid-template-columns: 1fr;
-  }
   .plancard {
     padding: clamp(20px, 5vw, 36px) clamp(18px, 5vw, 32px);
   }
