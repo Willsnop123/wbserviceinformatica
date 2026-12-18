@@ -393,18 +393,13 @@ a { text-decoration: none; color: inherit; }
 .services li {
   border-bottom: 1px solid var(--line);
   padding: 15px 0;
-  display: grid; grid-template-columns: 36px 1fr auto;
+  display: grid; grid-template-columns: 1fr auto;
   align-items: center; gap: 14px;
   font-weight: 600; letter-spacing: -0.022em;
   font-size: clamp(15px, 1.35vw, 20px);
   color: var(--text);
   opacity: 0; transform: translateX(-80px);
   transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1);
-}
-.services li .num {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
-  color: var(--muted);
 }
 .services li .arrow {
   width: 28px; height: 28px; border-radius: 50%;
@@ -1122,9 +1117,15 @@ a { text-decoration: none; color: inherit; }
 .pq-card {
   border-top: 1px solid var(--line);
   padding-top: 18px;
-  opacity: 0; transform: translateY(28px);
 }
-.pq-card.in { opacity: 1; transform: translateY(0); transition: opacity .8s ease, transform .8s ease; }
+/* La grilla entera entra de una. Seis bloques apareciendo uno detras de
+   otro es el tic que delata la plantilla; ademas en el telefono, que van
+   en una sola columna, eran seis esperas. */
+.porque-grid { opacity: 0; transform: translateY(24px); }
+.porque-grid.in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .7s ease, transform .7s ease;
+}
 /* El marcado usa h3; la regla vieja apuntaba a h4 y no se aplicaba nunca. */
 .pq-card h3 {
   font-weight: 700; font-size: 1.05rem; margin-bottom: 8px;
@@ -1642,59 +1643,30 @@ footer.site-footer {
 }
 .plancard {
   position: relative;
-  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  background: rgba(255,255,255,0.025);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 14px;
   padding: 28px 26px 26px;
   display: flex; flex-direction: column;
   opacity: 0;
   will-change: transform, opacity;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   overflow: hidden;
   isolation: isolate;
 }
-.plancard::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(37,99,235,0) 0%, rgba(37,99,235,0.06) 100%);
-  opacity: 0;
-  transition: opacity .4s ease;
-  pointer-events: none;
-  z-index: -1;
-}
-.plancard.plancard-landed::before { opacity: 1; }
+/* El Pro se distingue por el borde y por decirlo, no por un marco de
+   degradado enmascarado encima de otros dos degradados. */
 .plancard.pro {
-  background: linear-gradient(180deg, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0.02) 100%);
-  border-color: rgba(37,99,235,0.4);
+  background: rgba(37,99,235,0.06);
+  border-color: rgba(96,165,250,0.45);
   transform-origin: center bottom;
   z-index: 2;
 }
-.plancard.pro::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(96,165,250,0.5) 0%, transparent 50%, rgba(129,140,248,0.5) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 1px;
-  pointer-events: none;
-  z-index: 0;
-}
 .pop-tag {
   position: absolute;
-  top: 14px; right: 14px;
-  background: linear-gradient(135deg, var(--blue) 0%, #6366f1 100%);
-  color: white;
+  top: 18px; right: clamp(20px, 2.2vw, 30px);
+  color: var(--blue-soft);
   font-size: 10px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 100px;
   z-index: 2;
 }
 .plancard-top {
@@ -1702,12 +1674,6 @@ footer.site-footer {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 18px;
-}
-.plancard-num {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
-  color: var(--muted);
-  padding-top: 4px;
 }
 .plancard-name {
   font-weight: 700; letter-spacing: -0.03em;
@@ -1738,17 +1704,11 @@ footer.site-footer {
 .plancard-feats .check {
   flex-shrink: 0;
   width: 18px; height: 18px;
-  border-radius: 50%;
-  background: rgba(37,99,235,0.15);
   color: var(--blue-soft);
   display: grid; place-items: center;
   margin-top: 2px;
 }
 .plancard-feats .check svg { width: 11px; height: 11px; }
-.plancard.pro .plancard-feats .check {
-  background: rgba(37,99,235,0.3);
-  color: white;
-}
 .plancard-price {
   font-weight: 800; letter-spacing: -0.04em;
   font-size: clamp(32px, 3.2vw, 48px);
@@ -1786,16 +1746,6 @@ footer.site-footer {
   background: rgba(255,255,255,0.1);
   border-color: rgba(96,165,250,0.4);
   transform: translateY(-1px);
-}
-.plancard.pro .plancard-btn {
-  background: linear-gradient(135deg, var(--blue) 0%, #6366f1 100%);
-  border-color: transparent;
-  color: white;
-  box-shadow: 0 8px 24px rgba(37,99,235,0.35);
-}
-.plancard.pro .plancard-btn:hover {
-  filter: brightness(1.1);
-  box-shadow: 0 12px 32px rgba(37,99,235,0.5);
 }
 
 .planes-foot {
@@ -1861,27 +1811,6 @@ footer.site-footer {
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.1),
     0 30px 80px rgba(0,0,0,0.5);
-}
-.sobre-photo-tag {
-  position: absolute;
-  bottom: 18px; left: 18px;
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 8px 14px;
-  border-radius: 100px;
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.18em;
-  color: white;
-}
-.sobre-photo-tag .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 10px #10b981;
-  animation: dotPulse 1.6s ease-in-out infinite;
 }
 
 /* Mobile */
@@ -2023,13 +1952,6 @@ footer.site-footer {
   color: var(--light);
   transition: color .2s ease, gap .2s ease;
 }
-.mob-num {
-  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em;
-  color: var(--blue-soft);
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  min-width: 20px; line-height: 1;
-  transition: color .2s;
-}
 .mob-label {
   flex: 1;
   font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
@@ -2043,7 +1965,6 @@ footer.site-footer {
   transition: background .2s, border-color .2s, color .2s, transform .25s;
 }
 .mob-link:hover { color: #fff; gap: 20px; }
-.mob-link:hover .mob-num { color: #fff; }
 .mob-link:hover .mob-arrow {
   background: var(--blue);
   border-color: var(--blue);
@@ -2083,105 +2004,30 @@ footer.site-footer {
 body.menu-open .scroll-hint { opacity: 0; pointer-events: none; }
 body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 
-/* ---- Planes: colores distintos por plan ---- */
+/* ---- Planes ----
+   Antes cada plan tenia su color (azul, verde, ambar) con degradado de
+   fondo, otro degradado encima, un marco de degradado enmascarado y un
+   boton degradado. Tres franjas de color es lo que delata una plantilla,
+   y ademas estorba: para comparar tres precios conviene que las tres
+   columnas se vean iguales y que lo unico distinto sea el numero.
+   Queda una sola paleta. El Pro se destaca por el borde y por su boton
+   lleno, que es la accion recomendada. */
 
-/* Estándar — azul */
-.plancard.est {
-  background: linear-gradient(180deg, rgba(37,99,235,0.09) 0%, rgba(37,99,235,0.02) 100%);
-  border-color: rgba(37,99,235,0.35);
+.plancard.pro {
+  background: rgba(96,165,250,0.05);
+  border-color: rgba(96,165,250,0.42);
 }
-.plancard.est::before {
-  background: linear-gradient(180deg, rgba(37,99,235,0) 0%, rgba(37,99,235,0.08) 100%);
-}
-.plancard.est .plancard-feats .check {
-  background: rgba(37,99,235,0.15);
-  color: var(--blue-soft);
-}
-.plancard.est .plancard-price { color: var(--blue-soft); }
-.plancard.est .plancard-btn {
-  background: rgba(37,99,235,0.12);
-  border: 1px solid rgba(37,99,235,0.4);
-  color: var(--blue-soft);
-}
-.plancard.est .plancard-btn:hover {
+.plancard-feats .check { background: none; color: var(--blue-soft); }
+
+/* El unico boton lleno es el del plan recomendado. */
+.plancard.pro .plancard-btn {
   background: var(--blue);
   border-color: transparent;
   color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(37,99,235,0.4);
-  filter: none;
-}
-
-/* Pro — verde */
-.plancard.pro {
-  background: linear-gradient(180deg, rgba(16,185,129,0.10) 0%, rgba(16,185,129,0.02) 100%);
-  border-color: rgba(16,185,129,0.4);
-}
-.plancard.pro::before {
-  background: linear-gradient(180deg, rgba(16,185,129,0) 0%, rgba(16,185,129,0.08) 100%);
-}
-.plancard.pro::after {
-  background: linear-gradient(135deg, rgba(16,185,129,0.5) 0%, transparent 50%, rgba(52,211,153,0.5) 100%);
-}
-.plancard.pro .pop-tag {
-  background: linear-gradient(135deg, #059669 0%, #34d399 100%);
-}
-.plancard.pro .plancard-feats .check {
-  background: rgba(16,185,129,0.2);
-  color: var(--green);
-}
-.plancard.pro .plancard-price { color: var(--green); }
-.plancard.pro .plancard-btn {
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-  border-color: transparent;
-  color: white;
-  box-shadow: 0 8px 24px rgba(16,185,129,0.35);
 }
 .plancard.pro .plancard-btn:hover {
-  filter: brightness(1.15);
-  box-shadow: 0 12px 32px rgba(16,185,129,0.5);
+  background: #1d4ed8;
   transform: translateY(-2px);
-}
-
-/* Premium — dorado/ámbar */
-.plancard.prem {
-  background: linear-gradient(180deg, rgba(245,158,11,0.09) 0%, rgba(245,158,11,0.02) 100%);
-  border-color: rgba(245,158,11,0.3);
-}
-.plancard.prem::before {
-  background: linear-gradient(180deg, rgba(245,158,11,0) 0%, rgba(245,158,11,0.08) 100%);
-}
-.plancard.prem::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(245,158,11,0.45) 0%, transparent 50%, rgba(251,191,36,0.45) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 1px;
-  pointer-events: none;
-  z-index: 0;
-}
-.plancard.prem .plancard-feats .check {
-  background: rgba(245,158,11,0.15);
-  color: var(--amber);
-}
-.plancard.prem .plancard-price { color: var(--amber); }
-.plancard.prem .plancard-btn {
-  background: rgba(245,158,11,0.12);
-  border: 1px solid rgba(245,158,11,0.4);
-  color: var(--amber);
-}
-.plancard.prem .plancard-btn:hover {
-  background: var(--amber);
-  border-color: transparent;
-  color: #000;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(245,158,11,0.4);
-  filter: none;
 }
 
 /* ---- PC y Xbox: colapsar a 1 columna en móvil (ID > class en especificidad) ---- */
@@ -2263,14 +2109,6 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
   transition-delay: .28s;
 }
 
-/* --- pq-card: stagger en cascada --- */
-.pq-card.in:nth-child(1) { transition-delay: 0s; }
-.pq-card.in:nth-child(2) { transition-delay: 0.09s; }
-.pq-card.in:nth-child(3) { transition-delay: 0.18s; }
-.pq-card.in:nth-child(4) { transition-delay: 0.27s; }
-.pq-card.in:nth-child(5) { transition-delay: 0.36s; }
-.pq-card.in:nth-child(6) { transition-delay: 0.45s; }
-.pq-card:hover { transition-delay: 0s !important; }
 
 /* --- Ubicación: cards y items animados --- */
 .ubic-card {
@@ -2550,14 +2388,9 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
 /* ===== Rating pill (badge superior) ===== */
 .rating-pill {
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 9px 16px 9px 14px; border-radius: 100px;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse 100% 100% at 50% 0%, rgba(251,191,36,0.10) 0%, transparent 70%),
-    rgba(255,255,255,0.03);
+  padding: 0;
   font-size: 12.5px; color: var(--muted); font-weight: 500;
   letter-spacing: 0.01em;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
 }
 .rp-score {
   font-weight: 800; font-size: 14px;
@@ -2761,29 +2594,8 @@ body.menu-open .wa-float   { opacity: 0; pointer-events: none; }
   inset: -18px;
 }
 
-/* ============================================================
-   ACCESIBILIDAD — h3 en cards "Por qué elegirnos"
-   ============================================================ */
-.pq-card h3 { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
-
-/* ============================================================
-   Grilla de servicios de la home (fase 2)
-   Reutiliza .pq-card; solo agrega lo propio del enlace.
-   ============================================================ */
-.servicios-grid { grid-template-columns: repeat(4, 1fr); }
-.sv-card { display: block; text-decoration: none; color: inherit; }
-.sv-card h3 { color: var(--text); }
-.sv-mas {
-  display: inline-flex; align-items: center; gap: 7px;
-  margin-top: 18px;
-  font-size: 0.85rem; font-weight: 600; color: var(--blue-soft);
-}
-.sv-mas svg { transition: transform .25s ease; }
-.sv-card:hover .sv-mas svg { transform: translateX(4px); }
-.sv-card:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 3px; }
-
-@media (max-width: 1040px) { .servicios-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 620px)  { .servicios-grid { grid-template-columns: 1fr; } }
+/* .servicios-grid, .sv-card y .sv-mas quedaron de una grilla que ya no
+   existe en ningun .astro. Si vuelve, reutiliza .pq-card. */
 
 /* ============================================================
    Banda de CTA reutilizable en las paginas de servicio (fase 2)
@@ -3134,7 +2946,7 @@ body.menu-open .nav { transform: translateY(0) !important; }
 
 .acc-cab {
   display: grid;
-  grid-template-columns: 36px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 14px;
   padding: 18px 0;
@@ -3516,14 +3328,6 @@ body.menu-open .nav { transform: translateY(0) !important; }
   margin: 0 12%;
 }
 
-.sd-num {
-  display: block;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: var(--blue-soft);
-  margin-bottom: 10px;
-}
 
 .sd-titulo {
   display: block;
