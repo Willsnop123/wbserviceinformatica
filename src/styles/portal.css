@@ -77,11 +77,12 @@ html.cruzando-portal::view-transition-new(root) {
   margin-bottom: 16px;
 }
 
-.portal-copy h2 .accent {
-  background: linear-gradient(135deg, #6c63ff, #4a90ff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* La banda que vive en WB Service y lleva a WB Code. Color plano: el
+   degradado recortado en el texto es lo que delata la plantilla. La
+   variante [data-destino='service'] de mas abajo vive en /code y no se
+   toca. */
+.portal-band[data-destino='code'] .portal-copy h2 .accent {
+  color: #8e86ff;
 }
 
 .portal-copy p {
