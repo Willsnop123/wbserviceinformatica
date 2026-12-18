@@ -6,6 +6,11 @@
  * cuanto sale y manda a la pagina donde esta la explicacion entera.
  * Los precios salen del mismo archivo que la seccion grande, asi que
  * cambiando un numero cambian los dos lados.
+ *
+ * El texto le habla al que juega, no al que repara: nombra los juegos donde
+ * el drift se paga caro y describe lo que se siente con el stick en la mano.
+ * La explicacion fisica de por que no se gasta queda en /joysticks/ — aca
+ * solo va la punta, para no decir dos veces lo mismo.
  */
 import { KITS, INCLUYE, comoTexto } from '../../data/precios';
 import { versionado } from '../../lib/version';
@@ -16,10 +21,15 @@ import { versionado } from '../../lib/version';
 
     <div class="kit-texto" data-fade>
       <span class="drift-kicker">Cambio de analógicos</span>
-      <h2>El analógico<br/>que <span class="red">no se gasta.</span></h2>
+      <h2>Kits analógicos<br/><span class="red">premium.</span></h2>
       <p>
-        El común se gasta por roce: es cuestión de tiempo. Los módulos Hall y TMR
-        leen por imán, sin piezas que se toquen.
+        El común lee por roce: se gasta sí o sí. En Fortnite, Warzone, Rocket
+        League o el FC se nota enseguida — la mira camina sola y la zona muerta
+        se agranda.
+      </p>
+      <p>
+        Estos leen por imán, sin piezas que se toquen. El Hall saca el desgaste
+        de la ecuación; el K-Silver TMR suma precisión fina y menos zona muerta.
       </p>
 
       <div class="drift-precios">

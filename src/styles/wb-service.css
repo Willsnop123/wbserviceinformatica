@@ -3857,11 +3857,18 @@ body.menu-open .nav { transform: translateY(0) !important; }
    recuadros, y los precios con los estilos compartidos .drift-precio.
    No repite la explicacion entera; dice que es, cuanto sale y lleva
    a la pagina donde esta el detalle.
+
+   El fondo va en --bg, no en --bg-2, a proposito. Arriba esta servicios
+   y abajo galeria, las dos en --bg-2: con el mismo tono las tres se leian
+   como un solo bloque larguisimo y no se veia donde terminaba un tema y
+   empezaba el otro. Alternando la banda se separan sin meter recuadros
+   ni inventar un color nuevo — es el mismo par de tonos que ya usa el
+   resto del sitio.
    ============================================================ */
 .kit-home {
   position: relative;
   padding: clamp(70px, 9vw, 120px) 0;
-  background: var(--bg-2);
+  background: var(--bg);
   overflow-x: clip;
 }
 .kit-inner {
@@ -3881,9 +3888,11 @@ body.menu-open .nav { transform: translateY(0) !important; }
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* Son dos parrafos: el problema y lo que se siente con el modulo nuevo.
+   Pegados se leian como uno solo de seis renglones. */
 .kit-home p {
-  color: var(--light); font-size: 0.95rem; line-height: 1.6;
-  margin-bottom: 4px; max-width: 48ch;
+  color: var(--light); font-size: 0.95rem; line-height: 1.65;
+  margin-bottom: 14px; max-width: 48ch;
 }
 .kit-home .drift-precios { margin: 26px 0 16px; }
 /* En la portada el precio va solo con su nombre: la explicacion de cada
@@ -3925,4 +3934,36 @@ body.menu-open .nav { transform: translateY(0) !important; }
   .kit-figura { order: -1; min-height: 190px; }
   .kit-figura img { width: min(44%, 170px); }
   .kit-texto { max-width: none; }
+}
+
+/* ============================================================
+   SEPARACION ENTRE SECCIONES DEL MISMO FONDO
+   ============================================================
+   El salto de --bg-2 a --bg ya separa, pero de noche y en un monitor
+   flojo son tres puntos de diferencia: se nota poco. Asi que ademas de
+   cambiar el tono va una linea de 1px en el arranque de cada bloque, que
+   no llega a los bordes y se apaga en las puntas. Es el mismo recurso
+   que ya usa el resto del sitio para dividir sin encerrar nada en una
+   caja, y deja el corte explicito.
+
+   Lleva linea el kit (entra desde servicios) y resenas (viene de
+   galeria, las dos en --bg-2, que es donde peor se leia el empalme).
+   En resenas va en ::after porque el ::before ya lo tiene tomado el
+   degradado azul de arriba.
+   ============================================================ */
+.kit-home::before,
+.resenas::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1280px, calc(100% - 48px));
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--line) 20%,
+    var(--line) 80%,
+    transparent 100%);
+  pointer-events: none;
 }

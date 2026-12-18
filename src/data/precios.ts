@@ -21,13 +21,13 @@ export const KITS: Kit[] = [
     id: 'hall',
     nombre: 'Hall',
     valor: 55000,
-    resumen: 'Lee la posición con un imán, no por contacto. No tiene pieza que se roce ni se gaste.',
+    resumen: 'El salto grande: se termina el desgaste por roce y el stick vuelve siempre al mismo centro.',
   },
   {
     id: 'tmr',
     nombre: 'K-Silver TMR',
     valor: 70000,
-    resumen: 'La generación siguiente: más precisión y menos zona muerta.',
+    resumen: 'Lectura más fina todavía: menos zona muerta y mejor control en el micromovimiento.',
     destacado: true,
   },
 ];
