@@ -4,7 +4,6 @@ import PageHead from '../components/layout/PageHead.astro';
 import { grafo, migas, servicio } from '../lib/schema';
 import Drift from '../components/sections/Drift.astro';
 import Resenas from '../components/sections/Resenas.astro';
-import CtaContacto from '../components/sections/CtaContacto.astro';
 
 const title = 'Reparación de Joysticks con Drift en Gualeguay | WB Service';
 const description = 'Reparación de joysticks con drift en Gualeguay, Entre Ríos. Cambio de joystick analógico en controles de PS4, PS5, Xbox One y Xbox Series. Con calibración y prueba.';
@@ -36,9 +35,8 @@ const schema = grafo(
   />
   <Drift />
   <Resenas />
-  <CtaContacto
-    titulo="¿Lo dejamos como nuevo?"
-    texto="Decime qué control es y te confirmo el precio, el plazo y con qué módulo conviene hacerlo."
-    mensaje="Hola! Tengo un joystick con drift y quiero consultar"
-  />
+  {/* Sin banda de cierre. Esta pagina ya muestra los dos precios y tiene
+      su boton de WhatsApp junto a ellos, en la seccion de drift. La banda
+      volvia a ofrecer "te confirmo el precio" despues de haberlo dicho,
+      asi que era preguntar dos veces por lo mismo. */}
 </WbServiceLayout>

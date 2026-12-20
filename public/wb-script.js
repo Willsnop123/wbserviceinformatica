@@ -864,6 +864,39 @@ window.__wbInit = function(signal){
   // durante la transicion sin recarga.
   revelarAlAsentarse(genericos);
 
+  // ----- Video de la seccion galeria -----
+  (function(){
+    const marco = document.querySelector('[data-video-taller]');
+    if(!marco) return;
+    const v = marco.querySelector('video');
+    if(!v) return;
+
+    // preload="none" en el marcado: el archivo no se baja hasta que el
+    // visitante llega a la seccion. Quien no baja hasta aca no paga los
+    // 2,7 MB. Al salir de pantalla se pausa, que ahorra bateria en el
+    // telefono y evita decodificar algo que nadie esta mirando.
+    let pedido = false;
+    const io = newIO(entradas => {
+      entradas.forEach(e => {
+        if(e.isIntersecting){
+          if(!pedido){ v.preload = 'auto'; v.load(); pedido = true; }
+          const p = v.play();
+          // Si el navegador rechaza la reproduccion automatica (ahorro de
+          // datos, o un ajuste del sistema), queda el poster y no se rompe
+          // nada: por eso no hay .catch que haga ruido en consola.
+          if(p && p.catch) p.catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    io.observe(marco);
+
+    // Quien pide menos movimiento no recibe un bucle moviendose solo.
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(quieto.matches){ io.disconnect(); v.pause(); }
+  })();
+
   // ----- Comparador antes / después -----
   (function(){
     const widget = document.querySelector('[data-compare]');

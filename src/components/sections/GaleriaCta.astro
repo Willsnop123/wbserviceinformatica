@@ -1,5 +1,6 @@
 ---
 import CtaBoton from '../layout/CtaBoton.astro';
+import { versionado } from '../../lib/version';
 ---
 
 <section class="galeria-cta" id="galeria" data-screen-label="06 Galería">
@@ -7,41 +8,32 @@ import CtaBoton from '../layout/CtaBoton.astro';
 
     <div class="galeria-text" data-fade>
       <h2>El trabajo<br/>habla solo.</h2>
-      {/* La instruccion y nada mas: que hay para ver lo dice la linea de
-          abajo y entrar a la galeria lo dice el boton. */}
-      <p>Deslizá la imagen y mirá la diferencia.</p>
-      {/* Antes esto eran tres "cifras" que no contaban nada: PC, PS3·4·5 y
-          un "100% casos reales". La cifra gigante que no mide nada es de los
-          adornos que delatan una pagina armada con IA, y el 100% ademas no
-          se puede comprobar. Queda una linea de texto que dice lo mismo sin
-          disfrazarse de dato. */}
-      <p class="gal-detalle">PC y notebooks, PlayStation y Xbox. Cada trabajo con su foto antes y después.</p>
-      <CtaBoton href="/galeria/" texto="Ver galería completa" variante="azul" />
+      {/* Antes de este video aca habia un comparador antes/despues en una
+          columna al costado. Se fue: el video es la vista previa y el
+          antes/despues esta en cada trabajo de /galeria/, asi que tener los
+          dos era mostrar dos veces lo mismo. Al soltar la segunda columna
+          el video se lleva el ancho entero de la seccion. */}
+      <p>Un rato de taller, sin música ni efectos.</p>
     </div>
 
-    <!-- Comparador antes / después interactivo -->
-    <div class="compare-widget" data-compare>
-      <!-- Imagen base: ANTES -->
-      <img class="cw-img" src="/imagenes/pc-antes.webp" alt="PC antes de la limpieza" draggable="false" loading="lazy" decoding="async"/>
-      <!-- Imagen superior: DESPUÉS, recortada por clip-path -->
-      <div class="cw-after">
-        <img class="cw-img" src="/imagenes/pc-despues.webp" alt="PC después de la limpieza" draggable="false" loading="lazy" decoding="async"/>
-      </div>
-      <!-- Divisor con knob -->
-      <div class="cw-divider">
-        <div class="cw-line"></div>
-        <div class="cw-knob">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 9l-4 3 4 3M17 9l4 3-4 3"/>
-          </svg>
-        </div>
-        <div class="cw-line"></div>
-      </div>
-      <!-- Badges -->
-      <span class="cw-badge cw-badge-before">Antes</span>
-      <span class="cw-badge cw-badge-after">Después</span>
-      <!-- Hint inicial -->
-      <div class="cw-hint">← deslizá →</div>
+    {/* Mudo y en bucle: es una vista previa, no un video para sentarse a
+        mirar. Arranca cuando entra en pantalla y se frena cuando sale, para
+        no gastar datos ni bateria de quien pasa de largo.
+        Sin data-fade a proposito: ya tiene su propio observador y dos
+        observadores sobre el mismo elemento se pisan. */}
+    <figure class="gal-video" data-video-taller>
+      <video
+        src={versionado('/videos/taller.mp4')}
+        poster={versionado('/videos/taller-poster.webp')}
+        muted loop playsinline preload="none"
+        aria-label="Trabajos en el taller: limpieza de una PS5, memorias de PC y reparación de un joystick"
+        width="1280" height="720"
+      ></video>
+    </figure>
+
+    <div class="galeria-pie" data-fade>
+      <p class="gal-detalle">PC y notebooks, PlayStation y Xbox. En la galería está cada trabajo con su foto de antes y de después.</p>
+      <CtaBoton href="/galeria/" texto="Ver galería completa" variante="azul" />
     </div>
 
   </div>
