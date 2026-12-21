@@ -8,31 +8,31 @@ import { versionado } from '../../lib/version';
 
     <div class="galeria-text" data-fade>
       <h2>El trabajo<br/>habla solo.</h2>
-      {/* Antes de este video aca habia un comparador antes/despues en una
-          columna al costado. Se fue: el video es la vista previa y el
-          antes/despues esta en cada trabajo de /galeria/, asi que tener los
-          dos era mostrar dos veces lo mismo. Al soltar la segunda columna
-          el video se lleva el ancho entero de la seccion. */}
-      <p>Un rato de taller, sin música ni efectos.</p>
+      {/* Aca no va una bajada. El video ya abre diciendo "Trabajos reales,
+          asi se ve el taller por dentro" y cierra con la placa que lista
+          PC, PlayStation, Xbox y Joysticks: una linea nuestra repitiendo
+          eso seria decir dos veces lo mismo. */}
     </div>
 
-    {/* Mudo y en bucle: es una vista previa, no un video para sentarse a
-        mirar. Arranca cuando entra en pantalla y se frena cuando sale, para
-        no gastar datos ni bateria de quien pasa de largo.
+    {/* Mudo y sin loop: la edicion termina en una placa con "Ver galeria"
+        que apunta al boton de abajo, asi que el video cierra ahi en vez de
+        volver al principio. Arranca cuando entra en pantalla y se frena
+        cuando sale, y el archivo no se baja hasta ese momento: quien no
+        llega hasta aca no paga los 11 MB.
         Sin data-fade a proposito: ya tiene su propio observador y dos
         observadores sobre el mismo elemento se pisan. */}
     <figure class="gal-video" data-video-taller>
       <video
-        src={versionado('/videos/taller.mp4')}
-        poster={versionado('/videos/taller-poster.webp')}
-        muted loop playsinline preload="none"
-        aria-label="Trabajos en el taller: limpieza de una PS5, memorias de PC y reparación de un joystick"
-        width="1280" height="720"
+        src={versionado('/videos/adelanto-galeria.mp4')}
+        poster={versionado('/videos/adelanto-galeria-poster.webp')}
+        muted playsinline preload="none"
+        aria-label="Adelanto de la galería: trabajos reales en el taller sobre PC, PlayStation, Xbox y joysticks"
+        width="1920" height="1080"
       ></video>
     </figure>
 
     <div class="galeria-pie" data-fade>
-      <p class="gal-detalle">PC y notebooks, PlayStation y Xbox. En la galería está cada trabajo con su foto de antes y de después.</p>
+      <p class="gal-detalle">En la galería está cada trabajo con su foto de antes y de después.</p>
       <CtaBoton href="/galeria/" texto="Ver galería completa" variante="azul" />
     </div>
 

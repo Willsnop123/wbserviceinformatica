@@ -879,6 +879,9 @@ window.__wbInit = function(signal){
     const io = newIO(entradas => {
       entradas.forEach(e => {
         if(e.isIntersecting){
+          // Si ya se vio entero no se vuelve a largar solo: termina en la
+          // placa con "Ver galeria" y ahi tiene que quedarse.
+          if(v.ended) return;
           if(!pedido){ v.preload = 'auto'; v.load(); pedido = true; }
           const p = v.play();
           // Si el navegador rechaza la reproduccion automatica (ahorro de
